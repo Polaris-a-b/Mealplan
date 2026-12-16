@@ -1,56 +1,50 @@
-# Welcome to your Expo app 👋
+# Mom's Kitchen
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Decides what you eat for lunch or dinner, then helps you cook it or find a place nearby.
+Expo (SDK 58), expo-router, TypeScript. Runs on iOS, Android and web.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start        # press w for web, or scan the code with a development build
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+With no `.env.local` the app runs on a built-in mock backend (sample data, no network), so it
+can be demoed as is. To use the real backend, copy `.env.example` to `.env.local` and set the
+two Supabase values. No AI or maps key ever goes in the app; those live in the edge functions.
 
-### Other setup steps
+## Checks
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm run typecheck     # tsc --noEmit
+npm run lint          # expo lint
+npm run export:web    # static web build into dist/ (single-page app; serve with a fallback to index.html)
+```
 
-## Learn more
+## Website and live demo
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run build:website   # website/ plus the web app, into dist-website/ (the app sits in dist-website/app/)
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+`scripts/build-website.mjs` exports the web app into a temp folder, copies `website/*` into a
+fresh `dist-website/`, puts the export in `dist-website/app/` and then post-processes it so the
+demo runs from any sub-folder, inside the landing page's frame: root-absolute `/_expo/` and
+`/assets/` paths become relative, a small script in `app/index.html` sets `<base href>` to the
+folder it was loaded from and rewrites the address to `/` so the router opens on its first
+screen, and the bundle's asset resolver uses `document.baseURI`. The build fails loudly if the
+bundle text it patches has changed (an SDK update) or if any root-absolute path is left.
+Serve `dist-website/` from any static host; the demo runs on the mock backend.
 
-## Join the community
+For a normal deployment of the app at a site root, none of this is needed: the plain
+`npm run export:web` output in `dist/` works as is.
 
-Join our community of developers creating universal apps.
+## Where things are
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `src/theme` tokens, type scale, and `fonts.ts` (the one file that names font families)
+- `src/ui` the component kit ("Field Cookbook" look)
+- `src/data` types, the `Api` interface, the mock backend, the Supabase client
+- `src/state` the store (prefs, fridge, week log, picks, current dish, potlucks) and its hooks
+- `src/nav` the custom tab bar
+- `src/app` routes

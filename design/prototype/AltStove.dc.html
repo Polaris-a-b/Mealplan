@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decide, Stove Light</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;600;700;800&family=Newsreader:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F7BE6B}a:hover{color:#FBEFDD}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:hover,a.btn:hover{filter:brightness(1.06)}
+button:active,a.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #F7BE6B;outline-offset:2px}
+::selection{background:#F5A73B;color:#241815}
+input{caret-color:#F5A73B;accent-color:#F5A73B}
+::placeholder{color:#D6BCA2;opacity:1}
+</style>
+</helmet>
+<div style="width: 390px; height: 944px; box-sizing: border-box; position: relative; overflow: hidden; background: #241815; color: #FBEFDD; font-family: 'Hanken Grotesk', system-ui, sans-serif">
+<div aria-hidden="true" style="height: 3px; background: #F5A73B"></div>
+<div style="padding: 20px 24px 0; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" width="24" height="28" viewBox="0 0 26 30" fill="none" stroke-linecap="round"><path d="M4 26V12a9 9 0 0 1 18 0v14z" fill="#F5A73B"/><path d="M13 4v22M5 16h16" stroke="#241815" stroke-width="2"/><path d="M2 27.5h22" stroke="#F7BE6B" stroke-width="3"/></svg>
+<div style="font-family: Gloock, Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap">Mom's Kitchen</div>
+</div>
+<a href="You.dc.html" style="display: flex; align-items: center; flex: none; height: 44px; padding: 0 12px; border-radius: 22px; background: #2F201C; border: 1px solid #4D382F; color: #FBEFDD; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap">4 picks left today</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #3A2822; border-radius: 26px">
+<button type="button" onClick="{{ pickLunch }}" aria-pressed="{{ isLunch }}" style="height: 44px; border: 0; border-radius: 22px; font-size: 15px; font-weight: 800; background: {{ lunchBg }}; color: {{ lunchFg }}">Lunch</button>
+<button type="button" onClick="{{ pickDinner }}" aria-pressed="{{ isDinner }}" style="height: 44px; border: 0; border-radius: 22px; font-size: 15px; font-weight: 800; background: {{ dinnerBg }}; color: {{ dinnerFg }}">Dinner</button>
+</div>
+
+<p style="margin: 0; padding: 12px 16px; background: #3A2A22; border: 1px solid #6B4E3A; border-radius: 14px; font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.3; color: #FBEFDD">Sit down. I've got dinner figured out.</p>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Gloock, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance">What are we eating?</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #D6BCA2">I'll pick either way. Or nudge me:</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ moods }}" as="m" hint-placeholder-count="8">
+<button type="button" onClick="{{ m.toggle }}" aria-pressed="{{ m.on }}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{ m.border }}; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 14px; font-weight: 700">{{ m.label }}</button>
+</sc-for>
+</div>
+
+<div style="background: #2F201C; border: 1px solid #4D382F; border-radius: 18px; padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: Gloock, Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance">What I know about you</h2>
+<a href="You.dc.html" style="display: flex; align-items: center; justify-content: flex-end; min-width: 44px; height: 44px; font-size: 14px; font-weight: 800; color: #F7BE6B">Edit</a>
+</div>
+<div style="display: grid; grid-template-columns: 84px minmax(0, 1fr); row-gap: 8px; font-size: 14px; line-height: 1.4">
+<div style="color: #D6BCA2">Diet</div><div style="font-weight: 700">Halal</div>
+<div style="color: #D6BCA2">Budget</div><div style="font-weight: 700">$$ · 30 min to cook</div>
+<div style="color: #D6BCA2">Fridge</div><div style="font-weight: 700">Eggs, rice, spinach + 3 more</div>
+<div style="color: #D6BCA2">Not again</div><div style="font-weight: 700">Pesto pasta, burger</div>
+</div>
+</div>
+
+<a class="btn" href="Dish.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 60px; border-radius: 16px; border: 0; background: #F5A73B; color: #241815; font-weight: 800; font-size: 18px; text-decoration: none; box-shadow: 0 0 0 1px rgba(245,167,59,0.4), 0 12px 30px -8px rgba(245,167,59,0.55)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 11h20M9 7c-1-1.5 1-2.5 0-4M15 7c-1-1.5 1-2.5 0-4"/></svg>
+Decide for me</a>
+
+<p style="margin: 0; text-align: center; font-size: 13px; line-height: 1.45; color: #D6BCA2">Autopilot is on. I'll have your next pick at 5:30 pm.</p>
+</div>
+
+<nav aria-label="Tabs" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #2F201C; border-top: 1px solid #4D382F; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 800; color: #F7BE6B; text-decoration: none"><span style="display: flex; width: 52px; height: 30px; border-radius: 15px; background: #4A3120; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 11h20M9 7c-1-1.5 1-2.5 0-4M15 7c-1-1.5 1-2.5 0-4"/></svg></span>Decide</a>
+<a href="Fridge.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; color: #D6BCA2; text-decoration: none"><span style="display: flex; width: 52px; height: 30px; border-radius: 15px; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM6 10h12M9.5 6v1.5M9.5 13v3"/></svg></span>Fridge</a>
+<a href="Week.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; color: #D6BCA2; text-decoration: none"><span style="display: flex; width: 52px; height: 30px; border-radius: 15px; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span>Week</a>
+<a href="You.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; color: #D6BCA2; text-decoration: none"><span style="display: flex; width: 52px; height: 30px; border-radius: 15px; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>You</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":944}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { meal: 'dinner', on: { Noodles: true } };
+  }
+  renderVals() {
+    const meal = this.state.meal;
+    const on = this.state.on;
+    const labels = ['Cozy', 'Fresh', 'Spicy', 'Quick', 'Cheap', 'Healthy', 'Noodles', 'Comfort'];
+    return {
+      isLunch: meal === 'lunch',
+      isDinner: meal === 'dinner',
+      lunchBg: meal === 'lunch' ? '#4A3120' : 'transparent',
+      lunchFg: meal === 'lunch' ? '#F7BE6B' : '#D6BCA2',
+      dinnerBg: meal === 'dinner' ? '#4A3120' : 'transparent',
+      dinnerFg: meal === 'dinner' ? '#F7BE6B' : '#D6BCA2',
+      pickLunch: () => this.setState({ meal: 'lunch' }),
+      pickDinner: () => this.setState({ meal: 'dinner' }),
+      moods: labels.map((label) => ({
+        label,
+        on: !!on[label],
+        bg: on[label] ? '#F5A73B' : '#2F201C',
+        fg: on[label] ? '#241815' : '#FBEFDD',
+        border: on[label] ? '#F5A73B' : '#4D382F',
+        toggle: () => this.setState({ on: { ...on, [label]: !on[label] } }),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

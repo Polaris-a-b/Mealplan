@@ -1,0 +1,29 @@
+# Mom's Kitchen: Supabase project settings used by `supabase start` (local) and
+# `supabase functions deploy` (the verify_jwt flags below are applied on deploy).
+project_id = "moms-kitchen"
+
+[auth]
+# Every install signs in anonymously on first use; there is no sign-up screen.
+# On the hosted project turn this on in Dashboard > Authentication > Sign In / Providers.
+enable_anonymous_sign_ins = true
+
+# The gateway check is off for every function because each one verifies the caller itself
+# (supabase/functions/_shared/auth.ts): account functions reject a missing or invalid user
+# token; the potluck function also serves guests who have no account.
+[functions.decide]
+verify_jwt = false
+
+[functions.recipe]
+verify_jwt = false
+
+[functions.restaurants]
+verify_jwt = false
+
+[functions.fridge]
+verify_jwt = false
+
+[functions.potluck]
+verify_jwt = false
+
+[functions.usage]
+verify_jwt = false

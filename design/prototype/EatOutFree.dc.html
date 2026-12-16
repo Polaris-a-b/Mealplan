@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eat out, free plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#223430}a:hover{color:#14211E}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:hover,a.btn:hover{filter:brightness(0.96)}
+button:active,a.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #2F5D8A;outline-offset:2px}
+::selection{background:#E0A93A;color:#2A2420}
+input{caret-color:#B84A14;accent-color:#B84A14}
+::placeholder{color:#5B4E3E;opacity:1}
+</style>
+</helmet>
+<div style="width: 390px; height: 994px; box-sizing: border-box; background: #EADFC2; color: #2A2420; font-family: 'Alegreya Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<div aria-hidden="true" style="height: 12px; box-sizing: border-box; padding-top: 5px; background: #EADFC2"><div style="height: 7px; box-sizing: border-box; border-top: 3px solid #2A2420; border-bottom: 1px solid #2A2420"></div></div>
+
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+
+<a href="Dish.dc.html" style="display: flex; align-items: center; gap: 6px; height: 44px; font-size: 15px; font-weight: 800; color: #2A2420; text-decoration: none; align-self: flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Tonight's pick</a>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 32px; line-height: 1.1; text-wrap: balance">Pad thai near you</h1>
+
+<sc-if value="{{ showLine }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 8px; height: 44px">
+<p aria-live="polite" style="margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; line-height: 1.45; color: #5B4E3E">Near {{ area }}.</p>
+<button type="button" onClick="{{ startEdit }}" style="flex: none; height: 44px; padding: 0 6px; border: 0; background: transparent; color: #223430; font-size: 16px; font-weight: 800; text-decoration: underline; text-decoration-color: #2E4640; text-underline-offset: 3px">Change</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ look }}" style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<label for="area" style="font-size: 14px; line-height: 1.4; font-weight: 700; color: #5B4E3E">Where should I look</label>
+<div style="display: flex; gap: 8px">
+<input id="area" type="text" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Street or neighbourhood" autocomplete="off" style="flex: 1; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 6px; border: 1px solid #8A7448; background: #F4ECD6; font-size: 16px; color: #2A2420">
+<button type="submit" style="flex: none; height: 52px; padding: 0 16px; border-radius: 8px; border: 1.5px solid #2A2420; background: #F4ECD6; color: #2A2420; font-weight: 800; font-size: 16px">Look here</button>
+</div>
+</form>
+</sc-if>
+</div>
+
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=pad%20thai%20restaurant" target="_blank" rel="noopener" style="flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; height: 60px; border-radius: 8px; border: 1.5px solid #2A2420; background: #B84A14; color: #FFFFFF; font-weight: 800; font-size: 19px; text-decoration: none; box-shadow: 0 8px 18px -8px rgba(143,58,16,0.5)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-4.5-6-7.8-6-10.5a6 6 0 0 1 12 0c0 2.7-2 6-6 10.5z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Open in maps</a>
+
+<p style="margin: 0; padding: 12px 16px; background: #F3E0A8; border: 1px solid #8A7448; border-radius: 4px; font-family: Alegreya, Georgia, serif; font-style: italic; font-weight: 500; font-size: 19px; line-height: 1.3; color: #2A2420">I'll open the map with pad thai already searched. Go where lots of people have reviewed. 4.6 from 2,000 beats 4.9 from 6.</p>
+
+<div style="background: #F4ECD6; border: 1.5px solid #2A2420; border-radius: 8px; box-shadow: 0 1px 0 rgba(42,36,32,0.06), 0 10px 24px -14px rgba(60,45,20,0.35); padding: 20px; display: flex; flex-direction: column">
+<h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 21px; line-height: 1.2; padding-bottom: 4px; border-bottom: 1px solid #2A2420; text-wrap: balance">With the supporter list</h2>
+<p style="margin: 8px 0 4px; font-size: 16px; line-height: 1.45; color: #5B4E3E">Supporters get the places ranked for you, here in the app.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="padding: 12px 0; font-size: 16px; line-height: 1.45">Ranked by rating and number of reviews</li>
+<li style="padding: 12px 0; border-top: 1px solid #CBB88E; font-size: 16px; line-height: 1.45">Kept inside your budget</li>
+<li style="padding: 12px 0; border-top: 1px solid #CBB88E; font-size: 16px; line-height: 1.45">Limited to the distance you choose</li>
+<li style="padding: 12px 0; border-top: 1px solid #CBB88E; font-size: 16px; line-height: 1.45">Only places open now, if you like</li>
+</ul>
+<a class="btn" href="EatOut.dc.html" style="margin-top: 12px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 52px; border-radius: 8px; border: 1.5px solid #2A2420; background: #F4ECD6; color: #2A2420; font-weight: 800; font-size: 16px; text-decoration: none">See the ranked list</a>
+<a href="Supporter.dc.html" style="margin-top: 4px; align-self: center; display: flex; align-items: center; height: 44px; flex: none; font-size: 14px; font-weight: 700; color: #223430; text-underline-offset: 3px">What's the supporter plan</a>
+</div>
+
+<a class="btn" href="Week.dc.html" style="margin-top: auto; flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 52px; border-radius: 8px; border: 1.5px solid #2A2420; background: #F4ECD6; color: #2A2420; font-weight: 800; font-size: 16px; text-decoration: none">I'm going</a>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":994}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { area: 'Queen St W, Toronto', draft: 'Queen St W, Toronto', editing: false };
+  }
+  renderVals() {
+    const { area, draft, editing } = this.state;
+    return {
+      area, draft,
+      editing,
+      showLine: !editing,
+      startEdit: () => this.setState({ editing: true, draft: area }),
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      look: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const next = draft.trim();
+        this.setState({ editing: false, area: next || area });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
