@@ -1,6 +1,7 @@
 # Status: paused on 16 December 2026
 
-This branch is a safe copy of the work so far. It will move to its own repository later.
+This repository is the project's home. This note says what is done, what is paused and what is
+still to decide.
 
 ## What is here
 
@@ -38,6 +39,5 @@ over into the next plan.
 - The contact email (`CONTACT_EMAIL` in `src/data/plan.ts`).
 - The font pairing. The prototype has three options: the `FontHand*`, `FontMaru*` and
   `FontPress*` boards.
-- Where the code lives for good.
 - The Supabase project, and the web address for potluck share links.
 - Which AI model writes plans. It uses the low-cost one now. A stronger one costs more per plan.

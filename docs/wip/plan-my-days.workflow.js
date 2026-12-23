@@ -10,9 +10,9 @@ export const meta = {
   ],
 }
 
-const SPEC = '/home/user/moms-kitchen/docs/plan-feature-spec.md'
+const SPEC = '/home/user/mealplan/docs/plan-feature-spec.md'
 
-const COMMON = `You are one of several agents building the "Plan my days" supporter feature for Mom's Kitchen, a hobby Expo app (repo /home/user/moms-kitchen). Read the whole shared spec first: ${SPEC}. It is the source of truth for names, types, behaviour and copy.
+const COMMON = `You are one of several agents building the "Plan my days" supporter feature for Mom's Kitchen, a hobby Expo app (repo /home/user/mealplan). Read the whole shared spec first: ${SPEC}. It is the source of truth for names, types, behaviour and copy.
 
 Environment facts:
 - Node 22 runs .ts files directly (type stripping), and \`node --test\` works.
@@ -103,11 +103,11 @@ In notes_for_next also give the exact exported API (function signatures) and any
 const E_PROMPT = `${COMMON}
 
 Your task: the clickable prototype boards for the plan feature (spec section 8; screens as in spec section 6). You do NOT touch the repo at all.
-You own: /home/user/moms-kitchen/design/prototype/{PlanSetup,Plan,PlanMeal,Shopping,PlanSample}.dc.html (new), edits to Week.dc.html, Main.dc.html, Supporter.dc.html, Fridge.dc.html and Map.dc.html in that folder, and canvas.json (board entries).
+You own: /home/user/mealplan/design/prototype/{PlanSetup,Plan,PlanMeal,Shopping,PlanSample}.dc.html (new), edits to Week.dc.html, Main.dc.html, Supporter.dc.html, Fridge.dc.html and Map.dc.html in that folder, and canvas.json (board entries).
 
 Steps:
-1. Read /home/user/moms-kitchen/design/DESIGN.md, canvas.json, Map.dc.html, and Week.dc.html, Fridge.dc.html, Supporter.dc.html, Main.dc.html and Cook.dc.html in full. New boards copy their exact structure: doctype, <script src="./support.js">, <x-dc> with <helmet> (same font link and base styles), one 390px-wide root div with the double-rule header, the tab bar where tab screens have it, and the closing <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":H}}'> block with a Component class (renderVals may return {} for static boards). Navigation is plain <a href="Other.dc.html">.
-2. Make the five new boards with realistic content from one consistent sample: Mon to Fri dinners for 2 from a fridge of eggs, rice, spinach, chicken thighs, green onions and lime; real dish names from /home/user/moms-kitchen/src/data/catalogue.ts that share ingredients; a believable shopping list with metric packs grouped by aisle; the cupboard line; already-in-the-fridge rows; "Left after this plan" lines. Every button and row links to the board it leads to (Cook it -> Cook.dc.html, See the shopping list -> Shopping.dc.html, I've done the shopping -> Plan.dc.html, Become a supporter -> Supporter.dc.html, and so on).
+1. Read /home/user/mealplan/design/DESIGN.md, canvas.json, Map.dc.html, and Week.dc.html, Fridge.dc.html, Supporter.dc.html, Main.dc.html and Cook.dc.html in full. New boards copy their exact structure: doctype, <script src="./support.js">, <x-dc> with <helmet> (same font link and base styles), one 390px-wide root div with the double-rule header, the tab bar where tab screens have it, and the closing <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":H}}'> block with a Component class (renderVals may return {} for static boards). Navigation is plain <a href="Other.dc.html">.
+2. Make the five new boards with realistic content from one consistent sample: Mon to Fri dinners for 2 from a fridge of eggs, rice, spinach, chicken thighs, green onions and lime; real dish names from /home/user/mealplan/src/data/catalogue.ts that share ingredients; a believable shopping list with metric packs grouped by aisle; the cupboard line; already-in-the-fridge rows; "Left after this plan" lines. Every button and row links to the board it leads to (Cook it -> Cook.dc.html, See the shopping list -> Shopping.dc.html, I've done the shopping -> Plan.dc.html, Become a supporter -> Supporter.dc.html, and so on).
 3. Update Week (plan section and entry points), Main (the "From your plan" row), Supporter (plans lead the comparison; primary after chipping in from a plan), Fridge (amount text on items from the shop) and Map (the new screens, when each shows, every button and where it goes; keep the Map's existing style and extend its height as needed).
 4. canvas.json: add the five boards at y=0, x=7990, 8460, 8930, 9400, 9870, w=390, h = each board's real content height, titles "18 Plan my days", "19 Your plan", "20 A planned meal", "21 Shopping list", "22 Sample plan (free)", is_interactive true. Update h for any board whose height you changed (and its $preview height). Keep the JSON valid and every other entry unchanged.
 5. Look at every new and changed board: render each .dc.html in Playwright at 390 wide (the markup is plain HTML with inline styles; support.js comes from the host, so its absence locally is fine) and read the screenshots. Check that nothing is cut off at the bottom, text fits, each board has one primary button, no nested cards, design tokens only, and the voice rules hold.

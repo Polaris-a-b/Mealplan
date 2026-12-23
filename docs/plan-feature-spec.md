@@ -4,7 +4,7 @@ Every agent working on this feature reads this whole file first. It is the singl
 for names, types, behaviour and copy. If something here is wrong or impossible, do the closest
 correct thing and say so in your report; do not silently invent a different design.
 
-Repo: /home/user/moms-kitchen (Expo SDK 58, expo-router in src/app, TypeScript strict, React Native
+Repo: /home/user/mealplan (Expo SDK 58, expo-router in src/app, TypeScript strict, React Native
 Web). Read AGENTS.md there. Commands: `npm run typecheck`, `npm run lint`, `npm run export:web`,
 `npm run build:website`. Nothing is committed or pushed; do not run git commit/push.
 
