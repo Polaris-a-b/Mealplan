@@ -6,6 +6,7 @@ import { api, dayKey, errorMessage, scaleQty, type Ingredient, type Recipe, type
 import { mealForNow, useCurrentDish, useFridge, useLog, usePrefs } from '@/state';
 import { bodyFamily, colors, type } from '@/theme';
 import {
+  AllergyNote,
   BackLink,
   Body,
   Busy,
@@ -76,6 +77,7 @@ export default function CookScreen() {
 
   const { dish: current } = useCurrentDish();
   const { prefs, taste } = usePrefs();
+  const picky = taste.diets.length > 0 || taste.avoid.length > 0;
   const fridge = useFridge();
   const { logDish, add } = useLog();
 
@@ -215,6 +217,8 @@ export default function CookScreen() {
           ) : (
             <Small>This one came without an ingredient list. The steps below will tell you what to get out.</Small>
           )}
+
+          {picky ? <AllergyNote /> : null}
 
           {shown.note ? <Note>{shown.note}</Note> : null}
 

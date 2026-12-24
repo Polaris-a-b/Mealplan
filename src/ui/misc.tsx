@@ -1,8 +1,9 @@
-import { ActivityIndicator, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 import { bodyFamily, borders, colors, type } from '@/theme';
 
 import { LanternMark } from './icons';
+import { Small } from './text';
 
 export interface WordmarkProps {
   /** 26 on the Decide tab (with the lantern), 22 on the guest potluck page (no lantern), 48 on Welcome. */
@@ -39,6 +40,11 @@ export function Busy({ label, onPlate, style }: BusyProps) {
       <Text style={[type.small, onPlate ? { color: colors.onPlateSoft } : null]}>{label}</Text>
     </View>
   );
+}
+
+/** Beside what someone won't eat, and under a recipe made around it. */
+export function AllergyNote({ style }: { style?: StyleProp<TextStyle> }) {
+  return <Small style={style}>Allergic to something? I can get one wrong, so read every ingredient yourself before you cook.</Small>;
 }
 
 const styles = StyleSheet.create({

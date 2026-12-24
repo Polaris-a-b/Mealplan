@@ -52,7 +52,7 @@ export { Tag, type TagProps, type TagVariant } from './Tag';
 export { useWebKeys } from './useWebKeys';
 export { Icon, LanternMark, type IconName, type IconProps, type LanternMarkProps } from './icons';
 export { DishDiagram, type DishDiagramProps } from './DishDiagram';
-export { Wordmark, Busy, ManualCopy, type WordmarkProps, type BusyProps, type ManualCopyProps } from './misc';
+export { Wordmark, Busy, ManualCopy, AllergyNote, type WordmarkProps, type BusyProps, type ManualCopyProps } from './misc';
 export { NavRow, type NavRowProps } from './rows';
 export { TroubleBody, type TroubleBodyProps } from './Trouble';
 export { copyText } from './clipboard';

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { BUDGETS, DIETS, FREE_DAILY_PICKS, PRICE_LABEL, capitalize, numberWord, priceMarks, type Autopilot } from '@/data';
 import { usePrefs, useUsage } from '@/state';
-import { Body, Card, Chip, Divider, Field, H1, H2, Label, Note, RowTitle, Screen, SecondaryButton, Segmented, Slider, Small, Switch, TextLink } from '@/ui';
+import { AllergyNote, Body, Card, Chip, Divider, Field, H1, H2, Label, Note, RowTitle, Screen, SecondaryButton, Segmented, Slider, Small, Switch, TextLink } from '@/ui';
 
 const MIN_MINUTES = 15;
 const MAX_MINUTES = 90;
@@ -104,6 +104,7 @@ export default function YouScreen() {
         autoCorrect={false}
         accessibilityHint="Separate things with commas"
       />
+      <AllergyNote style={styles.allergy} />
 
       <View style={styles.group}>
         <Field
@@ -197,6 +198,7 @@ export default function YouScreen() {
 }
 
 const styles = StyleSheet.create({
+  allergy: { marginTop: -8 },
   group: { gap: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 },

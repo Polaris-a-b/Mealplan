@@ -6,7 +6,7 @@ import { DIETS, locateMessage, locateOnce, type Diet, type Place } from '@/data'
 import { goHome } from '@/nav/go';
 import { useOnboarding, usePrefs } from '@/state';
 import { spacing } from '@/theme';
-import { BackLink, Body, Chip, Field, H1, Label, Note, PrimaryButton, Screen, SecondaryButton, Segmented, Small, TextLink } from '@/ui';
+import { AllergyNote, BackLink, Body, Chip, Field, H1, Label, Note, PrimaryButton, Screen, SecondaryButton, Segmented, Small, TextLink } from '@/ui';
 
 const TIMES = [20, 40, 60] as const;
 type Minutes = (typeof TIMES)[number];
@@ -79,6 +79,7 @@ export default function SetupScreen() {
       </View>
 
       <Field label="Won't eat" value={avoid} onChangeText={setAvoid} placeholder="e.g. mushrooms, cilantro" accessibilityHint="Separate things with commas" />
+      <AllergyNote style={styles.allergy} />
 
       <View style={styles.group}>
         <Label>How much time on a weeknight</Label>
@@ -130,6 +131,7 @@ export default function SetupScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
+  allergy: { marginTop: -8 },
   group: { gap: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   located: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 52 },
