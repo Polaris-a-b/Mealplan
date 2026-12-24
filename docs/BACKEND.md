@@ -1,8 +1,32 @@
 # Mom's Kitchen backend
 
-The app runs on a built-in mock until two `EXPO_PUBLIC_` variables are set. This page takes you
-from nothing to a live Supabase backend. Nothing here has been deployed yet: the code in
-`supabase/` was written and type-checked, but never run against a real project.
+## Which backend
+
+The app's home is **chud.ing/kitchen**, and its server is a Cloudflare Worker in that site's repo:
+`src/kitchen/`, a port of the functions below with the same prompts, answers and errors. It is
+unlisted while it is being tested. `src/data/siteApi.ts` is the client.
+
+- **Set the key**: `npx wrangler secret put ANTHROPIC_API_KEY` in the site's folder, or Cloudflare
+  dashboard, Workers, jackofallweb, Settings, Variables and Secrets. Set a monthly spend limit in
+  the Claude Console too.
+- **Check it**: <https://chud.ing/api/kitchen/check> says whether a key is set, what has been
+  booked today and the ceiling (`KITCHEN_DAILY_USD` in the site's `wrangler.jsonc`, $1).
+- **Change the app there**: `npm run build:chud -- <site folder>`, then commit in the site's repo.
+- **What differs from Supabase**: no accounts (picks are counted by a random device id), no
+  supporter plan, no ranked restaurants; counts live in Cloudflare KV and are approximate; a kept
+  answer is not counted as a pick; a potluck's host is whoever holds the token on their device.
+- A phone build can use it too: `EXPO_PUBLIC_API_BASE=https://chud.ing/api/kitchen` and
+  `EXPO_PUBLIC_SITE_URL=https://chud.ing/kitchen/app`. That has not been tried. The dev server in a
+  browser can't: the site answers only its own pages.
+
+The rest of this page is the other backend, Supabase. If a prompt or a rule changes in one, change
+it in the other.
+
+## Supabase
+
+This part takes you from nothing to a live Supabase backend; the app uses it when its two
+`EXPO_PUBLIC_` variables are set and `EXPO_PUBLIC_API_BASE` is not. Nothing here has been deployed
+yet: the code in `supabase/` was written and type-checked, but never run against a real project.
 
 ## What is in `supabase/`
 

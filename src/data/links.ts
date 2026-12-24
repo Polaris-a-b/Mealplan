@@ -18,7 +18,8 @@ const trimSlashes = (url: string): string => {
 
 /**
  * Public origin for share links. Set EXPO_PUBLIC_SITE_URL in production; on web it falls back
- * to wherever the app is being served from.
+ * to wherever the app is being served from, sub-path included (EXPO_BASE_URL is Expo's own name
+ * for experiments.baseUrl, and is empty in a normal build).
  */
 export function siteOrigin(): string {
   const fromEnv = process.env.EXPO_PUBLIC_SITE_URL;
@@ -27,7 +28,7 @@ export function siteOrigin(): string {
     // A sandboxed frame has an opaque origin, which reads as the string "null".
     try {
       const origin = window.location?.origin;
-      if (origin && /^https?:\/\//.test(origin)) return origin;
+      if (origin && /^https?:\/\//.test(origin)) return trimSlashes(`${origin}${process.env.EXPO_BASE_URL ?? ''}`);
     } catch {
       // Fall through to the public address.
     }
@@ -35,7 +36,7 @@ export function siteOrigin(): string {
   return 'https://momskitchen.app';
 }
 
-/** The link a host sends to guests: <origin>/p/<id>. */
+/** The link a host sends to guests: <origin>/p/<id>, or <origin>/kitchen/app/p/<id> on chud.ing. */
 export const potluckShareUrl = (id: string): string => `${siteOrigin()}/p/${encodeURIComponent(id)}`;
 
 /** The same link without the scheme, for display: 'momskitchen.app/p/sunday-at-mayas'. */

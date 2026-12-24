@@ -1,21 +1,45 @@
 /**
  * Data layer entry point. Screens import from '@/data' only.
  *
- * `api` is the Supabase-backed client when EXPO_PUBLIC_SUPABASE_URL and
- * EXPO_PUBLIC_SUPABASE_ANON_KEY are both set, otherwise the local mock.
+ * `api` is, in this order:
+ *   1. the chud.ing server, when EXPO_PUBLIC_API_BASE is set;
+ *   2. Supabase, when EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY are both set;
+ *   3. the local mock, with sample data.
+ * The choice is made once, when the app is built. A server that fails shows its error; nothing
+ * ever falls back to the mock.
+ *
+ * These are require() calls on purpose: Expo writes the values above into the bundle, the
+ * branches that can't run are dropped, and so are the files only they ask for. That is what keeps
+ * the sample dishes out of a build that has a server.
  */
 import type { Api } from './api';
-import { DEMO_PLACE, mockApi } from './mockApi';
-import { hasSupabase } from './supabase';
-import { supabaseApi } from './supabaseApi';
+import type { Place } from './types';
+
+interface Backend {
+  api: Api;
+  isMock: boolean;
+  demoPlace: Place | null;
+}
+
+/* eslint-disable @typescript-eslint/no-require-imports */
+let backend: Backend;
+if (process.env.EXPO_PUBLIC_API_BASE) {
+  backend = { api: (require('./siteApi') as typeof import('./siteApi')).siteApi, isMock: false, demoPlace: null };
+} else if (process.env.EXPO_PUBLIC_SUPABASE_URL && process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY) {
+  backend = { api: (require('./supabaseApi') as typeof import('./supabaseApi')).supabaseApi, isMock: false, demoPlace: null };
+} else {
+  const mock = require('./mockApi') as typeof import('./mockApi');
+  backend = { api: mock.mockApi, isMock: true, demoPlace: mock.DEMO_PLACE };
+}
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+export const api: Api = backend.api;
 
 /** True when the app is running on the local mock (no backend configured). */
-export const isMock = !hasSupabase;
-
-export const api: Api = hasSupabase ? supabaseApi : mockApi;
+export const isMock = backend.isMock;
 
 /** On the mock only: a sample neighbourhood to search around when location is refused. */
-export const demoPlace = isMock ? DEMO_PLACE : null;
+export const demoPlace = backend.demoPlace;
 
 export * from './types';
 export {

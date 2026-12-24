@@ -6,7 +6,8 @@
  *
  * Only the project URL and the public anon key are involved. Nothing here is a secret.
  */
-import { getDeviceId, getSupabase, hasSupabase } from './supabase';
+import { getDeviceId } from './device';
+import { getSupabase, hasSupabase } from './supabase';
 
 export { getDeviceId, getSupabase, hasSupabase };
 

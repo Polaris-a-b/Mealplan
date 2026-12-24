@@ -49,7 +49,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "export:web": "expo export -p web",
-    "build:website": "node scripts/build-website.mjs"
+    "build:website": "node scripts/build-website.mjs",
+    "build:chud": "node scripts/build-chud.mjs"
   },
   "private": true
 }

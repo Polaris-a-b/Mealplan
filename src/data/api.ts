@@ -1,9 +1,10 @@
 /**
  * The backend contract. The app only ever talks to an `Api`:
  *  - mockApi.ts implements it locally (no network) so the app can be demoed with no backend;
+ *  - siteApi.ts calls the server on chud.ing, a Cloudflare Worker;
  *  - supabaseApi.ts calls one Supabase edge function per method, same request and response.
  *
- * No AI or maps key ever lives in the app. Edge functions hold them.
+ * No AI or maps key ever lives in the app. The server holds them.
  */
 import type {
   Budget,
@@ -199,7 +200,7 @@ export interface Api {
    * backend, where the plan changes through a purchase, never from the client.
    */
   devSetPlan?(plan: Plan): Promise<Usage>;
-  /** Mock only: forget everything the mock kept on this device (potlucks, pick count, plan). */
+  /** Forget what this backend kept on this device: the mock's records, or the site's host tokens. */
   devReset?(): Promise<void>;
 }
 
