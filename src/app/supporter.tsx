@@ -138,7 +138,7 @@ export default function SupporterScreen() {
       )}
 
       {error ? (
-        <Small tone="ember" accessibilityLiveRegion="polite">
+        <Small tone="warn" accessibilityLiveRegion="polite">
           {error}
         </Small>
       ) : null}

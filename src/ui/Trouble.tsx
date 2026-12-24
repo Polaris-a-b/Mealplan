@@ -27,7 +27,7 @@ export function TroubleBody({ onRetry, retrying, stillFailing }: TroubleBodyProp
       <View style={styles.retry}>
         <PrimaryButton label="Try again" onPress={onRetry} loading={retrying} />
         {stillFailing ? (
-          <Small tone="ember" accessibilityLiveRegion="polite">
+          <Small tone="warn" accessibilityLiveRegion="polite">
             {stillFailing}
           </Small>
         ) : null}

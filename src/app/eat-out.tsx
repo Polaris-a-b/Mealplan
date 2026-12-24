@@ -239,7 +239,7 @@ export default function EatOutScreen() {
               />
               <SecondaryButton label="Look here" compact onPress={lookInArea} />
             </View>
-            {placeError ? <Small tone="ember">{placeError}</Small> : null}
+            {placeError ? <Small tone="warn">{placeError}</Small> : null}
             {byArea ? <TextLink label="Look near me instead" size={14} onPress={clearArea} /> : null}
           </View>
         ) : null}
@@ -253,6 +253,13 @@ export default function EatOutScreen() {
 
         <Note>{`I'll open the map with ${term} already searched. Go where lots of people have reviewed. 4.6 from 2,000 beats 4.9 from 6.`}</Note>
 
+        <SecondaryButton
+          label="I'm going"
+          accessibilityHint={`Logs ${dish.name} as eaten out and opens your week.`}
+          onPress={going}
+          style={styles.goingFree}
+        />
+
         <Card padding={20}>
           <H2>With the supporter list</H2>
           <Body tone="soft" style={styles.perksLead}>
@@ -260,7 +267,7 @@ export default function EatOutScreen() {
           </Body>
           <View accessibilityRole="list">
             {SUPPORTER_PERKS.map((perk, i) => (
-              <Body key={perk} style={[styles.perk, i > 0 ? styles.perkRule : null]}>
+              <Body key={perk} role="listitem" style={[styles.perk, i > 0 ? styles.perkRule : null]}>
                 {perk}
               </Body>
             ))}
@@ -268,13 +275,6 @@ export default function EatOutScreen() {
           <SecondaryButton label="See the ranked list" onPress={toPlan} accessibilityHint="The ranked list comes with the supporter plan" style={styles.rankedButton} />
           <TextLink label="What's the supporter plan" size={14} align="center" onPress={toPlan} style={styles.planLink} />
         </Card>
-
-        <SecondaryButton
-          label="I'm going"
-          accessibilityHint={`Logs ${dish.name} as eaten out and opens your week.`}
-          onPress={going}
-          style={styles.goingFree}
-        />
       </Screen>
     );
   }
@@ -355,7 +355,7 @@ export default function EatOutScreen() {
         </Card>
       ) : error ? (
         <View style={styles.field}>
-          <Small tone="ember">{error}</Small>
+          <Small tone="warn">{error}</Small>
           <SecondaryButton label="Try again" onPress={() => setAttempt(attempt + 1)} />
           {/* The map needs nothing from me, so it is still on offer when my list is not. */}
           {openInMaps}
@@ -365,9 +365,9 @@ export default function EatOutScreen() {
           <Busy label={`Looking for the best ${term} around.`} />
         ) : top ? (
           <>
-            <Card variant="stone" gap={10}>
+            <Card variant="plate" gap={10}>
               <CardTitle>{top.name}</CardTitle>
-              <Small tone="onDarkSoft" weight="bold">
+              <Small tone="onPlateSoft" weight="bold">
                 {restaurantLine(top)}
               </Small>
               {top.why ? (
@@ -439,7 +439,7 @@ const styles = StyleSheet.create({
   titleBlock: { gap: 6 },
   nearRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: spacing.sm, marginVertical: -spacing.sm },
   field: { gap: spacing.sm },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   areaRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md },
   rowText: { flex: 1, minWidth: 0 },
   directions: { marginTop: spacing.xs },
@@ -447,7 +447,7 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1, minWidth: 0 },
   perksLead: { marginTop: spacing.sm, marginBottom: spacing.xs },
   perk: { paddingVertical: spacing.md },
-  perkRule: { borderTopWidth: 1, borderTopColor: colors.line },
+  perkRule: { borderTopWidth: 2, borderTopColor: colors.line },
   rankedButton: { marginTop: spacing.md },
   planLink: { marginTop: spacing.xs },
   goingFree: { marginTop: spacing.sm },

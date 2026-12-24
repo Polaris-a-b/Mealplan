@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 
-import { bodyFamily, colors, radii, type, type BodyWeight } from '@/theme';
+import { bodyFamily, colors, type, type BodyWeight } from '@/theme';
 
-/** Text colour by the surface it sits on. `ember` is the deep ember used for warnings. */
-export type Tone = 'ink' | 'soft' | 'onDark' | 'onDarkSoft' | 'ember' | 'link';
+/** Text colour by the surface it sits on. `warn` is the orange used for problems. */
+export type Tone = 'ink' | 'soft' | 'onPlate' | 'onPlateSoft' | 'warn' | 'link';
 
 const toneColor: Record<Tone, string> = {
   ink: colors.ink,
   soft: colors.inkSoft,
-  onDark: colors.onDark,
-  onDarkSoft: colors.onDarkSoft,
-  ember: colors.emberDeep,
-  link: colors.stoneDeep,
+  onPlate: colors.onPlate,
+  onPlateSoft: colors.onPlateSoft,
+  warn: colors.accentText,
+  link: colors.link,
 };
 
 interface BaseTextProps extends Omit<TextProps, 'style'> {
@@ -21,32 +21,29 @@ interface BaseTextProps extends Omit<TextProps, 'style'> {
 }
 
 export interface HeadingProps extends BaseTextProps {
-  /** Use on the stone-deep or ink surfaces. */
-  onDark?: boolean;
+  /** Use on a white plate. */
+  onPlate?: boolean;
 }
 
 /** Screen title. One per screen. */
-export function H1({ children, onDark, style, ...rest }: HeadingProps) {
+export function H1({ children, onPlate, style, ...rest }: HeadingProps) {
   return (
-    <Text accessibilityRole="header" aria-level={1} {...rest} style={[type.h1, onDark && styles.onDark, style]}>
+    <Text accessibilityRole="header" aria-level={1} {...rest} style={[type.h1, onPlate && styles.onPlate, style]}>
       {children}
     </Text>
   );
 }
 
 export interface H2Props extends HeadingProps {
-  /** Style for the ruled box (margins, flex). */
+  /** Style for the box round the words (margins, flex). */
   boxStyle?: StyleProp<ViewStyle>;
 }
 
-/**
- * Section heading, ruled like a book. In a column the rule spans the column; inside a row it
- * is as wide as the words (give `boxStyle={{ flex: 1 }}` to stretch it).
- */
-export function H2({ children, onDark, style, boxStyle, ...rest }: H2Props) {
+/** Section heading. */
+export function H2({ children, onPlate, style, boxStyle, ...rest }: H2Props) {
   return (
-    <View style={[styles.h2Box, onDark && styles.h2BoxOnDark, boxStyle]}>
-      <Text accessibilityRole="header" aria-level={2} {...rest} style={[type.h2, onDark && styles.onDark, style]}>
+    <View style={boxStyle}>
+      <Text accessibilityRole="header" aria-level={2} {...rest} style={[type.h2, onPlate && styles.onPlate, style]}>
         {children}
       </Text>
     </View>
@@ -83,7 +80,7 @@ export function Small({ children, tone = 'soft', weight, center, style, ...rest 
   );
 }
 
-/** A form control's own label (sentence case, 14px bold, ink-soft). Not a kicker. */
+/** A form control's own label (sentence case, 14px bold). Not a kicker. */
 export function Label({ children, tone = 'soft', center, style, ...rest }: Omit<CopyProps, 'weight'>) {
   return (
     <Text {...rest} style={[type.label, copyStyle(tone, undefined, center), style]}>
@@ -92,7 +89,7 @@ export function Label({ children, tone = 'soft', center, style, ...rest }: Omit<
   );
 }
 
-/** Title line of a row in a list card (16px, 800). */
+/** Title line of a row in a list card (17px bold). */
 export function RowTitle({ children, tone = 'ink', center, style, ...rest }: Omit<CopyProps, 'weight'>) {
   return (
     <Text {...rest} style={[type.rowTitle, copyStyle(tone, undefined, center), style]}>
@@ -101,7 +98,7 @@ export function RowTitle({ children, tone = 'ink', center, style, ...rest }: Omi
   );
 }
 
-/** Large dish or restaurant name on a stone-deep card (30px display). */
+/** Large dish or restaurant name on a white plate. */
 export function CardTitle({ children, style, ...rest }: BaseTextProps) {
   return (
     <Text accessibilityRole="header" {...rest} style={[type.cardTitle, style]}>
@@ -110,45 +107,42 @@ export function CardTitle({ children, style, ...rest }: BaseTextProps) {
   );
 }
 
-/** Small-caps text: figure captions and diagram labels. Write it in sentence case. */
-export function SmallCaps({ children, tone = 'ink', center, style, ...rest }: Omit<CopyProps, 'weight'>) {
-  return (
-    <Text {...rest} style={[type.smallCaps, copyStyle(tone, undefined, center), style]}>
-      {children}
-    </Text>
-  );
-}
-
 export interface NoteProps {
   children: ReactNode;
-  /** No box: for a note sitting directly on a stone-deep or ink card (text turns light). */
+  /** No box: for a line sitting directly on a white plate (text turns dark). */
   bare?: boolean;
   /** Announce changes to screen readers (for notes that update in place). */
   live?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-/** The cook's margin note: her own voice, italic. One per screen, two at most. */
+/**
+ * Mom talking, in the dialogue box of a visual novel: her name on a slanted plate, her words in
+ * the dark box under it. One per screen, two at most.
+ */
 export function Note({ children, bare, live, style }: NoteProps) {
   const text = (
-    <Text style={[type.note, bare && styles.onDark]} accessibilityLiveRegion={live ? 'polite' : undefined} aria-live={live ? 'polite' : undefined}>
+    <Text style={[type.note, bare && styles.onPlate]} accessibilityLiveRegion={live ? 'polite' : undefined} aria-live={live ? 'polite' : undefined}>
       {children}
     </Text>
   );
   if (bare) return style ? <View style={style}>{text}</View> : text;
-  return <View style={[styles.note, style]}>{text}</View>;
+  return (
+    <View style={style}>
+      <View style={styles.speaker} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+        <View style={styles.speakerPlate} />
+        <Text style={styles.speakerName}>Mom</Text>
+      </View>
+      <View style={styles.note}>{text}</View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  onDark: { color: colors.onDark },
-  h2Box: { paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: colors.ink },
-  h2BoxOnDark: { borderBottomColor: colors.onDarkSoft },
-  note: {
-    backgroundColor: colors.goldSoft,
-    borderWidth: 1,
-    borderColor: colors.lineStrong,
-    borderRadius: radii.note,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-  },
+  onPlate: { color: colors.onPlate },
+  speaker: { alignSelf: 'flex-start', height: 28, paddingLeft: 16, paddingRight: 24, justifyContent: 'center', zIndex: 1, marginBottom: -8 },
+  // Runs off the left edge and leans on the right, so only one side looks cut.
+  speakerPlate: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 6, backgroundColor: colors.plate, transform: [{ skewX: '-14deg' }], borderLeftWidth: 5, borderLeftColor: colors.accent, marginLeft: 4 },
+  speakerName: { ...type.figure, fontSize: 19, lineHeight: 22, color: colors.onPlate },
+  note: { backgroundColor: colors.trough, paddingTop: 20, paddingBottom: 16, paddingHorizontal: 16 },
 });

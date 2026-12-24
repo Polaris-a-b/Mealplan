@@ -76,14 +76,20 @@ export default function PotluckNewScreen() {
       <Field
         label="What's the occasion"
         value={occasion}
-        onChangeText={setOccasion}
+        onChangeText={(text) => {
+          setOccasion(text);
+          setError(null);
+        }}
         placeholder="e.g. Sunday potluck at Maya's"
         autoCapitalize="sentences"
         returnKeyType="next"
         maxLength={80}
       />
 
-      <Field label="When" value={when} onChangeText={setWhen} placeholder="e.g. Sunday, 6:00 pm" autoCapitalize="sentences" returnKeyType="done" maxLength={60} />
+      <Field label="When" value={when} onChangeText={(text) => {
+          setWhen(text);
+          setError(null);
+        }} placeholder="e.g. Sunday, 6:00 pm" autoCapitalize="sentences" returnKeyType="done" maxLength={60} />
 
       {askName ? (
         <Field label="Your name" value={hostName} onChangeText={setHostName} autoCapitalize="words" autoComplete="given-name" returnKeyType="done" maxLength={40} />
@@ -125,7 +131,7 @@ export default function PotluckNewScreen() {
 
       <Note live>{planNote(people)}</Note>
 
-      {error ? <Small tone="ember">{error}</Small> : null}
+      {error ? <Small tone="warn">{error}</Small> : null}
 
       <PrimaryButton label="Create and get the link" onPress={create} loading={busy} style={styles.submit} />
     </Screen>
@@ -137,7 +143,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   peopleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   group: { gap: 8 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   sectionTitle: { marginTop: 8, marginBottom: -4 },
   submit: { marginTop: 'auto' },
 });

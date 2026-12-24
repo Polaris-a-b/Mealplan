@@ -43,7 +43,7 @@ For a normal deployment of the app at a site root, none of this is needed: the p
 ## Where things are
 
 - `src/theme` tokens, type scale, and `fonts.ts` (the one file that names font families)
-- `src/ui` the component kit ("Field Cookbook" look)
+- `src/ui` the component kit ("Operations Kitchen" look, described in `design/DESIGN.md`)
 - `src/data` types, the `Api` interface, the mock backend, the Supabase client
 - `src/state` the store (prefs, fridge, week log, picks, current dish, potlucks) and its hooks
 - `src/nav` the custom tab bar

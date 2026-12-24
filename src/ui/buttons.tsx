@@ -1,7 +1,7 @@
 import { router, type Href } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { bodyFamily, borders, colors, layout, radii, shadows, type } from '@/theme';
+import { bodyFamily, colors, layout, type } from '@/theme';
 
 import { externalLinkProps } from './href';
 import { Icon, type IconName } from './icons';
@@ -28,11 +28,11 @@ interface ButtonBase {
 }
 
 export interface PrimaryButtonProps extends ButtonBase {
-  /** Icon before the label. */
+  /** Icon on the end plate. Default: an arrow. */
   icon?: IconName;
 }
 
-/** The ember button. ONE per screen. 60px tall (84 with a `sub` line). */
+/** The orange button. ONE per screen. 64px tall (96 with a `sub` line), with a darker plate at its end. */
 export function PrimaryButton({ label, onPress, href, sub, icon, disabled, loading, accessibilityLabel, accessibilityHint, style, testID }: PrimaryButtonProps) {
   const off = disabled || loading;
   return (
@@ -40,20 +40,21 @@ export function PrimaryButton({ label, onPress, href, sub, icon, disabled, loadi
       accessibilityRole={href ? 'link' : 'button'}
       accessibilityLabel={accessibilityLabel ?? (sub ? `${label}. ${sub}` : label)}
       accessibilityHint={accessibilityHint}
+      aria-busy={!!loading}
       accessibilityState={{ disabled: !!off, busy: !!loading }}
       disabled={off}
       {...externalLinkProps(href, onPress)}
       testID={testID}
       style={pressFx([styles.base, styles.primary, sub ? styles.tall : null, style], disabled)}>
-      {sub ? (
-        <View style={styles.twoLine}>
-          <Text style={type.buttonPrimary}>{label}</Text>
-          <Text style={[type.small, styles.subPrimary]}>{sub}</Text>
-        </View>
-      ) : (
-        <View style={styles.oneLine}>
-          {loading ? <ActivityIndicator color={colors.white} /> : icon ? <Icon name={icon} color={colors.white} /> : null}
-          <Text style={type.buttonPrimary}>{label}</Text>
+      <View style={sub ? styles.wordsTall : styles.words}>
+        <Text style={type.buttonPrimary}>{label}</Text>
+        {sub ? <Text style={[type.small, styles.subPrimary]}>{sub}</Text> : null}
+      </View>
+      {sub ? null : (
+        <View style={styles.end}>
+          <View style={styles.endPlate} />
+          {/* In a View of its own, or the plate is painted over it on the web. */}
+          <View>{loading ? <ActivityIndicator color={colors.onAccent} /> : <Icon name={icon ?? 'forward'} color={colors.onAccent} strokeWidth={2.5} />}</View>
         </View>
       )}
     </Pressable>
@@ -65,13 +66,13 @@ export interface SecondaryButtonProps extends ButtonBase {
   selected?: boolean;
   /** Hug the label (22px side padding) instead of filling the row, e.g. "Add". */
   compact?: boolean;
-  /** Use the large two-line shape of the Dish screen choice (84px, 19px label). */
+  /** Use the large two-line shape of the Dish screen choice (96px, 19px label). */
   large?: boolean;
   /** Icon before the label. */
   icon?: IconName;
 }
 
-/** Page-coloured button with the ink border. 52px tall. Use for every non-primary action. */
+/** A grey block. 52px tall. Use for every action that is not the main one. */
 export function SecondaryButton({ label, onPress, href, sub, icon, selected, compact, large, disabled, loading, accessibilityLabel, accessibilityHint, style, testID }: SecondaryButtonProps) {
   const off = disabled || loading;
   const tall = large || !!sub;
@@ -80,13 +81,14 @@ export function SecondaryButton({ label, onPress, href, sub, icon, selected, com
       accessibilityRole={href ? 'link' : 'button'}
       accessibilityLabel={accessibilityLabel ?? (sub ? `${label}. ${sub}` : label)}
       accessibilityHint={accessibilityHint}
+      aria-busy={!!loading}
       accessibilityState={{ disabled: !!off, busy: !!loading, ...(selected === undefined ? null : { selected }) }}
       disabled={off}
       {...externalLinkProps(href, onPress)}
       testID={testID}
       style={pressFx([styles.base, styles.secondary, tall ? styles.tall : null, compact ? styles.compact : null, style], disabled)}>
       {tall ? (
-        <View style={styles.twoLine}>
+        <View style={styles.wordsTall}>
           <Text style={[type.buttonPrimary, styles.inkText]}>{label}</Text>
           {sub ? <Text style={[type.small, styles.subSecondary]}>{sub}</Text> : null}
         </View>
@@ -117,7 +119,7 @@ export interface TextLinkProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** A text action in stone-deep, 44px tall. */
+/** A text action, 44px tall. */
 export function TextLink({ label, onPress, href, size = 15, underline = true, align = 'flex-start', disabled, accessibilityLabel, accessibilityHint, style }: TextLinkProps) {
   return (
     <Pressable
@@ -155,25 +157,22 @@ export function BackLink({ label = 'Back', onPress, fallback = '/' }: BackLinkPr
 }
 
 const styles = StyleSheet.create({
-  base: {
-    minHeight: 52,
-    borderRadius: radii.button,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 12,
-    ...borders.card,
-  },
-  primary: { height: 60, backgroundColor: colors.ember, ...shadows.primaryButton },
-  secondary: { height: 52, backgroundColor: colors.page },
-  tall: { height: 84, alignItems: 'stretch' },
+  base: { minHeight: 52, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  primary: { minHeight: 64, flexDirection: 'row', paddingHorizontal: 0, backgroundColor: colors.accent, overflow: 'hidden' },
+  secondary: { minHeight: 52, backgroundColor: colors.key },
+  tall: { minHeight: 96, alignItems: 'stretch', paddingHorizontal: 0 },
   compact: { paddingHorizontal: 22 },
+  words: { flex: 1, minWidth: 0, paddingLeft: 20, paddingRight: 8, paddingVertical: 8, gap: 2 },
+  wordsTall: { flex: 1, minWidth: 0, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 10, gap: 4 },
+  end: { width: 64, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  // Leans on its left side; the button clips the rest.
+  endPlate: { position: 'absolute', top: 0, bottom: 0, left: 0, right: -20, backgroundColor: colors.accentDeep, transform: [{ skewX: '-14deg' }] },
   oneLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  twoLine: { gap: 2 },
   inkText: { color: colors.ink },
-  subPrimary: { color: colors.white, fontFamily: bodyFamily('bold') },
-  subSecondary: { color: colors.inkSoft, fontFamily: bodyFamily('bold') },
+  subPrimary: { color: colors.onAccent, fontFamily: bodyFamily('medium') },
+  subSecondary: { color: colors.inkSoft, fontFamily: bodyFamily('medium') },
   link: { minHeight: layout.touch, minWidth: layout.touch, justifyContent: 'center' },
-  linkText: { color: colors.stoneDeep },
-  underline: { textDecorationLine: 'underline' },
+  linkText: { color: colors.link },
+  underline: { textDecorationLine: 'underline', textDecorationColor: colors.accent },
   back: { flexDirection: 'row', alignItems: 'center', gap: 6, height: layout.touch, alignSelf: 'flex-start' },
 });

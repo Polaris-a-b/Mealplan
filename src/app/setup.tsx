@@ -131,7 +131,7 @@ export default function SetupScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   group: { gap: spacing.sm },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   located: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 52 },
   area: { marginTop: spacing.xs },
 });

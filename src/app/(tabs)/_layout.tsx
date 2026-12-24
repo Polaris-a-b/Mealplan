@@ -15,7 +15,7 @@ export default function TabsLayout() {
   const [firstRun] = useState(() => !onboarded);
   if (firstRun && !onboarded) return <Redirect href="/welcome" />;
   return (
-    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.parchment } }}>
+    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.ground } }}>
       <Tabs.Screen name="index" options={{ title: 'Decide' }} />
       <Tabs.Screen name="fridge" options={{ title: 'Fridge' }} />
       <Tabs.Screen name="week" options={{ title: 'Week' }} />

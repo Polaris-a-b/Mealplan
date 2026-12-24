@@ -20,7 +20,7 @@ import {
   type Potluck,
 } from '@/data';
 import { usePotlucks } from '@/state';
-import { bodyFamily, borders, colors, radii, type } from '@/theme';
+import { bodyFamily, borders, colors, type } from '@/theme';
 import { BackLink, Body, Busy, Card, CardRow, copyText, H1, H2, Label, ManualCopy, Note, PrimaryButton, RowTitle, Screen, SecondaryButton, Small, Tag, TextLink } from '@/ui';
 
 type Nudge = 'idle' | 'sent' | 'copied';
@@ -111,7 +111,7 @@ export default function PotluckTableScreen() {
         ) : (
           <>
             <H1>{notFound ? "I can't find that potluck" : 'The table plan did not load'}</H1>
-            <Small tone="ember">{error ?? 'Something went wrong.'}</Small>
+            <Small tone="warn">{error ?? 'Something went wrong.'}</Small>
             {notFound ? (
               <SecondaryButton label="Set up a new one" onPress={() => router.replace('/potluck/new')} />
             ) : (
@@ -197,20 +197,13 @@ export default function PotluckTableScreen() {
 
       <View style={styles.title}>
         <Label>Send this to your guests</Label>
-        <View style={styles.shareRow}>
-          <View accessible accessibilityLabel={`Link for guests: ${url}`} style={styles.linkBox}>
-            <Text numberOfLines={1} ellipsizeMode="tail" selectable style={[type.small, styles.linkText]}>
-              {potluckShareLabel(potluck.id)}
-            </Text>
-          </View>
-          <SecondaryButton
-            label={copied ? 'Copied' : 'Copy link'}
-            onPress={copyLink}
-            accessibilityLabel={copied ? 'Link copied' : 'Copy link'}
-            style={styles.copy}
-          />
+        <View accessible accessibilityLabel={`Link for guests: ${url}`} style={styles.linkBox}>
+          <Text numberOfLines={1} ellipsizeMode="tail" selectable style={[type.small, styles.linkText]}>
+            {potluckShareLabel(potluck.id)}
+          </Text>
         </View>
-        {shareError ? <Small tone="ember">{shareError}</Small> : null}
+        <PrimaryButton label={copied ? 'Copied' : 'Copy link'} onPress={copyLink} accessibilityLabel={copied ? 'Link copied' : 'Copy link'} />
+        {shareError ? <Small tone="warn">{shareError}</Small> : null}
         {manual && manual.text === url ? <ManualCopy label={manual.label} text={manual.text} /> : null}
       </View>
 
@@ -226,10 +219,10 @@ export default function PotluckTableScreen() {
           return (
             <CardRow key={slot.id} align="flex-start">
               <View accessible accessibilityLabel={spoken} style={styles.slotText}>
-                <RowTitle>{claim ? claim.dish : 'Still open'}</RowTitle>
-                <Small>{claim ? `${kind} · ${claim.name}` : kind}</Small>
+                <RowTitle>{claim ? claim.dish : kind}</RowTitle>
+                <Small>{claim ? `${kind} · ${claim.name}` : 'Still open'}</Small>
                 {claim?.warning ? (
-                  <Small tone="ember" weight="bold">
+                  <Small tone="warn" weight="bold">
                     {claim.warning}
                   </Small>
                 ) : null}
@@ -257,9 +250,9 @@ export default function PotluckTableScreen() {
         <Body tone="soft" style={styles.flex}>{`${taken} of ${potluck.slots.length} spots taken.`}</Body>
         {loading ? <Busy label="Checking" /> : <TextLink label="Check again" size={14} onPress={() => void load()} accessibilityHint="Reloads the table plan" />}
       </View>
-      {error ? <Small tone="ember">{error}</Small> : null}
+      {error ? <Small tone="warn">{error}</Small> : null}
 
-      <PrimaryButton label="See what a guest sees" onPress={() => router.push({ pathname: '/p/[id]', params: { id: potluck.id } })} />
+      <SecondaryButton label="See what a guest sees" onPress={() => router.push({ pathname: '/p/[id]', params: { id: potluck.id } })} />
 
       <SecondaryButton
         label={nudgeLabel}
@@ -272,7 +265,7 @@ export default function PotluckTableScreen() {
       ) : null}
       {manual && manual.text !== url ? <ManualCopy label={manual.label} text={manual.text} /> : null}
 
-      {editError ? <Small tone="ember">{editError}</Small> : null}
+      {editError ? <Small tone="warn">{editError}</Small> : null}
 
       {confirmDelete ? (
         <View style={styles.deleteBlock}>
@@ -295,19 +288,15 @@ const styles = StyleSheet.create({
   slotSide: { alignItems: 'flex-end' },
   deleteBlock: { gap: 10 },
   deleteRow: { flexDirection: 'row', gap: 12 },
-  shareRow: { flexDirection: 'row', gap: 6 },
   linkBox: {
-    flex: 1,
-    minWidth: 0,
+    alignSelf: 'stretch',
     height: 52,
     paddingHorizontal: 10,
     justifyContent: 'center',
-    borderRadius: radii.input,
-    backgroundColor: colors.page,
+    backgroundColor: colors.trough,
     ...borders.control,
   },
   linkText: { color: colors.ink, fontFamily: bodyFamily('medium') },
-  copy: { minWidth: 92 },
   sectionTitle: { marginTop: 8 },
   slotText: { flex: 1, minWidth: 0, gap: 2 },
   tallyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },

@@ -222,7 +222,7 @@ export default function CookScreen() {
           {shown.steps.length ? (
             <View accessibilityRole="list" style={styles.steps}>
               {shown.steps.map((step, i) => (
-                <View key={i} accessible accessibilityLabel={`Step ${i + 1}. ${step}`} style={styles.step}>
+                <View key={i} role="listitem" accessible accessibilityLabel={`Step ${i + 1}. ${step}`} style={styles.step}>
                   <NumberDisc n={i + 1} />
                   <Body style={styles.stepText}>{step}</Body>
                 </View>
@@ -266,17 +266,17 @@ export default function CookScreen() {
 const styles = StyleSheet.create({
   titleBlock: { gap: 6 },
   sourceLine: { marginTop: -6 },
-  ingredientsHead: { marginTop: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
+  ingredientsHead: { marginTop: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 },
   errorBlock: { gap: 16 },
   ledger: { paddingVertical: 4, paddingHorizontal: 16 },
-  ingredient: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 40, paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: colors.line },
+  ingredient: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, paddingVertical: 6, borderBottomWidth: 2, borderBottomColor: colors.line },
   ingredientLast: { borderBottomColor: colors.transparent },
   qty: { width: 74, color: colors.ink, fontFamily: bodyFamily('extraBold') },
   item: { flex: 1, minWidth: 0, color: colors.ink },
   stepsHead: { marginTop: 8, alignSelf: 'stretch' },
-  steps: { gap: 14 },
-  step: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  stepText: { flex: 1, paddingTop: 3 },
+  steps: { gap: 3 },
+  step: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: 16, backgroundColor: colors.slab },
+  stepText: { flex: 1, minWidth: 0, paddingTop: 2 },
   source: { gap: 0 },
   made: { marginTop: 8 },
 });

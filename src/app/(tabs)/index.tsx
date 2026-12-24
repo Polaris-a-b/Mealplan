@@ -4,12 +4,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { capitalize, clockLabel, dayKey, MOODS, numberWord, PRICE_LABEL, priceMarks, splitList, type Autopilot, type Meal, type Mood } from '@/data';
 import { mealForNow, useCurrentDish, useDecide, useFridge, useLog, usePrefs, useUsage } from '@/state';
-import { bodyFamily, borders, colors, layout, radii, spacing, type } from '@/theme';
-import { Card, Chip, H1, H2, Body, NavRow, Note, PrimaryButton, Screen, Segmented, Small, TextLink, Wordmark } from '@/ui';
+import { bodyFamily, colors, layout, spacing, type } from '@/theme';
+import { Card, Chip, H1, H2, Body, NavRow, Note, PrimaryButton, Screen, Small, TextLink, Tiles, Wordmark, type TileOption } from '@/ui';
 
-const MEAL_OPTIONS: readonly { value: Meal; label: string }[] = [
-  { value: 'lunch', label: 'Lunch' },
-  { value: 'dinner', label: 'Dinner' },
+/** A sun for lunch, a moon for dinner. */
+const MEAL_OPTIONS: readonly TileOption<Meal>[] = [
+  { value: 'lunch', label: 'Lunch', art: 'M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM11 0h2v4.5h-2zM11 19.5h2V24h-2zM0 11h4.5v2H0zM19.5 11H24v2h-4.5zM2.8 4.2l1.4-1.4L7.4 6 6 7.4zM16.6 18l1.4-1.4 3.2 3.2-1.4 1.4zM2.8 19.8 6 16.6 7.4 18l-3.2 3.2zM16.6 6l3.2-3.2 1.4 1.4L18 7.4z' },
+  { value: 'dinner', label: 'Dinner', art: 'M14.5 1A11.5 11.5 0 1 0 23 17.5 9.5 9.5 0 0 1 14.5 1z' },
 ];
 
 /** "HH:MM" as minutes since midnight, or null when it is not a time. */
@@ -136,27 +137,38 @@ export default function DecideScreen() {
   const near = prefs.area.trim() || (prefs.place ? 'Your location' : '');
 
   return (
-    <Screen tab>
+    <Screen
+      tab
+      // Always in reach: it was below the fold, and it is what this screen is for.
+      footer={
+        <PrimaryButton
+          label="Decide for me"
+          icon="decide"
+          onPress={onDecide}
+          loading={busy}
+          accessibilityHint={`Picks ${meal} for you. Uses one pick.`}
+        />
+      }>
       {header}
 
-      <Segmented options={MEAL_OPTIONS} value={meal} onChange={setMeal} accessibilityLabel="Meal" />
+      <H1 style={styles.question}>What are we eating?</H1>
+
+      <Tiles options={MEAL_OPTIONS} value={meal} onChange={setMeal} accessibilityLabel="Meal" />
 
       <Note live>{`${greeting} I've got ${meal} figured out.`}</Note>
 
-      <View style={styles.title}>
-        <H1>What are we eating?</H1>
+      <View style={styles.nudge}>
         <Body tone="soft">I&apos;ll pick either way. Or nudge me:</Body>
-      </View>
-
-      <View style={styles.chips}>
-        {MOODS.map((mood) => (
-          <Chip key={mood} label={mood} selected={moods.includes(mood)} onPress={() => toggleMood(mood)} />
-        ))}
+        <View style={styles.chips}>
+          {MOODS.map((mood) => (
+            <Chip key={mood} label={mood} selected={moods.includes(mood)} onPress={() => toggleMood(mood)} style={styles.mood} />
+          ))}
+        </View>
       </View>
 
       <Card style={styles.know} gap={6}>
         <View style={styles.knowHead}>
-          <H2>What I know about you</H2>
+          <H2 boxStyle={styles.shrink}>What I know about you</H2>
           <TextLink label="Edit" size={14} underline align="flex-end" accessibilityLabel="Edit what I know about you" onPress={() => router.push('/you')} style={styles.edit} />
         </View>
         <View style={styles.knowRows}>
@@ -167,14 +179,6 @@ export default function DecideScreen() {
           {near ? <KnowRow label="Near" value={near} /> : null}
         </View>
       </Card>
-
-      <PrimaryButton
-        label="Decide for me"
-        icon="decide"
-        onPress={onDecide}
-        loading={busy}
-        accessibilityHint={`Picks ${meal} for you. Uses one pick.`}
-      />
 
       {todaysPick && !busy ? (
         <TextLink
@@ -187,7 +191,7 @@ export default function DecideScreen() {
       ) : null}
 
       {error ? (
-        <Small tone="ember" center accessibilityLiveRegion="polite">
+        <Small tone="warn" center accessibilityLiveRegion="polite">
           {error}
         </Small>
       ) : null}
@@ -213,19 +217,22 @@ const styles = StyleSheet.create({
     height: layout.touch,
     paddingHorizontal: spacing.md,
     justifyContent: 'center',
-    borderRadius: radii.chip,
-    backgroundColor: colors.page,
-    borderWidth: borders.control.borderWidth,
-    borderColor: borders.control.borderColor,
+    backgroundColor: colors.slab,
   },
   pressed: { opacity: 0.92, transform: [{ translateY: 1 }] },
   picksText: { fontFamily: bodyFamily('bold'), color: colors.ink },
   title: { gap: 6 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  // The one question of the day, as large as the column takes.
+  question: { fontSize: 58, lineHeight: 54, marginTop: spacing.xs },
+  nudge: { gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.seam },
+  // Eight of them: two rows of four.
+  mood: { flexGrow: 1, flexBasis: '23%', minWidth: 'auto', paddingHorizontal: 4 },
+  shrink: { flexShrink: 1, minWidth: 0 },
   know: { paddingTop: 10 },
   knowHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   edit: { minWidth: layout.touch, alignItems: 'flex-end' },
-  knowRows: { gap: spacing.sm },
+  knowRows: { gap: 6 },
   knowRow: { flexDirection: 'row' },
   knowLabel: { width: 84 },
   knowValue: { flex: 1 },

@@ -1,20 +1,21 @@
-import { Children, Fragment, type ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { borders, colors, radii, shadows } from '@/theme';
+import { colors, spacing } from '@/theme';
 
 import { externalLinkProps } from './href';
 import { pressFx } from './press';
+import { PlateShade } from './Scene';
 
-export type CardVariant = 'page' | 'stone' | 'ink';
+export type CardVariant = 'slab' | 'plate';
 
 export interface CardProps {
   children: ReactNode;
-  /** page: the normal book page. stone: the large stone-deep card. ink: the one dark surface. */
+  /** slab: the normal dark block. plate: the white one, for the one thing that matters most. */
   variant?: CardVariant;
-  /** Draw a 1px divider between direct children (for lists of CardRow). */
+  /** Each direct child is its own block, 3px apart (for lists of CardRow). */
   divided?: boolean;
-  /** Inner padding. Default 0 for divided lists, 20 for stone and ink, 16 otherwise. */
+  /** Inner padding. Default 0 for divided lists, 20 for a plate, 16 otherwise. */
   padding?: number;
   /** Vertical gap between children. */
   gap?: number;
@@ -22,20 +23,20 @@ export interface CardProps {
   accessibilityLabel?: string;
 }
 
-/** A book page: 1.5px ink border, soft shadow. Never nest a Card inside a Card. */
-export function Card({ children, variant = 'page', divided = false, padding, gap, style, accessibilityLabel }: CardProps) {
-  const pad = padding ?? (divided ? 0 : variant === 'page' ? 16 : 20);
+/** A flat block. Never nest a Card inside a Card. */
+export function Card({ children, variant = 'slab', divided = false, padding, gap, style, accessibilityLabel }: CardProps) {
+  const pad = padding ?? (divided ? 0 : variant === 'slab' ? 16 : 20);
   const items = divided ? Children.toArray(children).filter(Boolean) : null;
   return (
     <View
       accessibilityLabel={accessibilityLabel}
-      style={[styles.card, variant === 'stone' && styles.stone, variant === 'ink' && styles.ink, { padding: pad, gap }, style]}>
+      style={[divided ? styles.list : styles.card, variant === 'plate' && styles.plate, { padding: pad }, divided ? null : { gap }, style]}>
+      {variant === 'plate' ? <PlateShade /> : null}
       {items
         ? items.map((child, i) => (
-            <Fragment key={i}>
-              {i > 0 ? <View style={styles.divider} /> : null}
+            <View key={i} style={styles.block}>
               {child}
-            </Fragment>
+            </View>
           ))
         : children}
     </View>
@@ -82,21 +83,16 @@ export function CardRow({ children, onPress, href, role = 'button', accessibilit
   );
 }
 
-/** A 1px line in the card-divider colour, for use inside a padded Card. */
+/** A line across a padded Card. */
 export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
   return <View style={[styles.dividerInset, style]} />;
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.page,
-    borderRadius: radii.card,
-    ...borders.card,
-    ...shadows.card,
-  },
-  stone: { backgroundColor: colors.stoneDeep, borderRadius: radii.cardLarge },
-  ink: { backgroundColor: colors.ink, borderRadius: radii.cardLarge },
-  divider: { height: 1, backgroundColor: colors.line, marginHorizontal: 16 },
-  dividerInset: { height: 1, backgroundColor: colors.line },
+  card: { backgroundColor: colors.slab },
+  list: { gap: spacing.seam },
+  block: { backgroundColor: colors.slab },
+  plate: { backgroundColor: colors.plate, overflow: 'hidden' },
+  dividerInset: { height: 2, backgroundColor: colors.line },
   row: { flexDirection: 'row', gap: 12, paddingVertical: 12, paddingHorizontal: 16 },
 });

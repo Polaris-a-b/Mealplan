@@ -5,17 +5,20 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
   type AccessibilityActionEvent,
   type GestureResponderEvent,
   type StyleProp,
   type TextInputProps,
   type ViewStyle,
 } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
-import { bodyFamily, borders, colors, layout, radii, type } from '@/theme';
+import { bodyFamily, borders, colors, layout, spacing, type } from '@/theme';
 
 import { Icon } from './icons';
 import { pressFx } from './press';
+import { PlateShade } from './Scene';
 
 // ---------------------------------------------------------------- Chip
 
@@ -33,7 +36,7 @@ export interface ChipProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** A 44px toggle chip. Off: page with a line-strong border. On: stone with light text. */
+/** A 44px toggle. Off: a grey block. On: a white one. */
 export function Chip({ label, selected = false, onPress, onRemove, disabled, role, accessibilityLabel, style }: ChipProps) {
   const removable = !!onRemove;
   const radio = role === 'radio' && !removable;
@@ -43,6 +46,7 @@ export function Chip({ label, selected = false, onPress, onRemove, disabled, rol
       accessibilityLabel={accessibilityLabel ?? (removable ? `Remove ${label}` : label)}
       accessibilityState={removable ? { disabled: !!disabled } : radio ? { checked: selected, disabled: !!disabled } : { selected, disabled: !!disabled }}
       aria-pressed={removable || radio ? undefined : selected}
+      aria-checked={radio ? selected : undefined}
       disabled={disabled}
       onPress={removable ? onRemove : onPress}
       style={pressFx([styles.chip, selected && !removable ? styles.chipOn : null, removable ? styles.chipRemovable : null, style], disabled)}>
@@ -70,7 +74,7 @@ export interface SegmentedProps<T extends string | number> {
   style?: StyleProp<ViewStyle>;
 }
 
-/** One choice out of two to four, in equal segments on a parchment-deep track. */
+/** One choice out of two to four, in equal blocks. The chosen one is white. */
 export function Segmented<T extends string | number>({ options, value, onChange, accessibilityLabel, style }: SegmentedProps<T>) {
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} style={[styles.track, style]}>
@@ -82,9 +86,10 @@ export function Segmented<T extends string | number>({ options, value, onChange,
             accessibilityRole="radio"
             accessibilityLabel={o.accessibilityLabel ?? o.label}
             accessibilityState={{ selected: on, checked: on }}
+            aria-checked={on}
             onPress={() => onChange(o.value)}
             style={pressFx([styles.segment, on ? styles.segmentOn : null])}>
-            <Text numberOfLines={1} style={type.control}>
+            <Text numberOfLines={1} style={[type.control, on ? styles.onPlateText : null]}>
               {o.label}
             </Text>
           </Pressable>
@@ -132,7 +137,7 @@ export function Stepper({ value, onChange, min, max, step = 1, format, decrement
       <Text
         accessibilityLiveRegion="polite"
         aria-live="polite"
-        style={[type.small, styles.stepValue, large ? styles.stepValueLarge : null]}>
+        style={[type.rowTitle, styles.stepValue, large ? styles.stepValueLarge : null]}>
         {format ? format(value) : String(value)}
       </Text>
       <Pressable
@@ -158,13 +163,14 @@ export interface SwitchProps {
   disabled?: boolean;
 }
 
-/** The only fully-rounded control. On: gold track, ink knob. Off: line-strong track, page knob. */
+/** On: orange track. Off: grey track. */
 export function Switch({ value, onValueChange, accessibilityLabel, disabled }: SwitchProps) {
   return (
     <Pressable
       accessibilityRole="switch"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ checked: value, disabled: !!disabled }}
+      aria-checked={value}
       disabled={disabled}
       onPress={() => onValueChange(!value)}
       style={pressFx(styles.switchTarget, disabled)}>
@@ -190,7 +196,7 @@ export interface SliderProps {
   style?: StyleProp<ViewStyle>;
 }
 
-const THUMB = 24;
+const THUMB = 16;
 
 /** A range slider (the "Time to cook" control). Drag, tap the track, or use arrow keys on web. */
 export function Slider({ value, onChange, min, max, step = 1, accessibilityLabel, formatValue, style }: SliderProps) {
@@ -222,6 +228,10 @@ export function Slider({ value, onChange, min, max, step = 1, accessibilityLabel
       accessibilityRole="adjustable"
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ min, max, now: value, text: formatValue ? formatValue(value) : String(value) }}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuenow={value}
+      aria-valuetext={formatValue ? formatValue(value) : String(value)}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={onAction}
       onKeyDown={(e) => {
@@ -253,8 +263,8 @@ export interface FieldProps extends Omit<TextInputProps, 'style'> {
   onChangeText: (text: string) => void;
   /** Keep the label for screen readers only (the fridge "Add an ingredient" box). */
   hideLabel?: boolean;
-  /** Light label, for a field on the ink card. */
-  onDark?: boolean;
+  /** Dark label, for a field on a white plate. */
+  onPlate?: boolean;
   /** Input height. Default 52. */
   height?: number;
   /** Bold input text (the time fields on the Autopilot card). */
@@ -264,11 +274,12 @@ export interface FieldProps extends Omit<TextInputProps, 'style'> {
 }
 
 /** Label + text input. */
-export function Field({ label, value, onChangeText, hideLabel, onDark, height = 52, strong, style, ...input }: FieldProps) {
+export function Field({ label, value, onChangeText, hideLabel, onPlate, height = 52, strong, style, ...input }: FieldProps) {
+  const [focused, setFocused] = useState(false);
   return (
     <View style={[styles.field, style]}>
       {hideLabel ? null : (
-        <Text style={[type.label, onDark ? styles.labelOnDark : null]} accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
+        <Text style={[type.label, onPlate ? styles.labelOnPlate : null]} accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
           {label}
         </Text>
       )}
@@ -277,12 +288,20 @@ export function Field({ label, value, onChangeText, hideLabel, onDark, height = 
         autoCapitalize="none"
         autoCorrect={false}
         placeholderTextColor={colors.inkSoft}
-        selectionColor={colors.ember}
-        cursorColor={colors.ember}
+        selectionColor={colors.accent}
+        cursorColor={colors.accent}
         {...input}
         value={value}
         onChangeText={onChangeText}
-        style={[type.input, styles.input, { height }, strong ? { fontFamily: bodyFamily('bold') } : null]}
+        onFocus={(e) => {
+          setFocused(true);
+          input.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          input.onBlur?.(e);
+        }}
+        style={[type.input, styles.input, { height }, strong ? { fontFamily: bodyFamily('bold') } : null, focused ? styles.inputFocused : null]}
       />
     </View>
   );
@@ -294,89 +313,126 @@ export interface NumberDiscProps {
   n: number | string;
 }
 
-/** The 30px parchment-deep disc that numbers recipe steps and ranks restaurants. */
+/** The large numeral beside a recipe step or a ranked restaurant. */
 export function NumberDisc({ n }: NumberDiscProps) {
   return (
     <View style={styles.disc}>
-      <Text style={[type.small, styles.discText]}>{n}</Text>
+      <Text style={type.figure}>{n}</Text>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------- MealTiles
+
+export interface TileOption<T extends string> {
+  value: T;
+  label: string;
+  /** Path data on a 24 x 24 grid, drawn large and cropped by the tile's corner. */
+  art: string;
+}
+
+export interface TilesProps<T extends string> {
+  options: readonly TileOption<T>[];
+  value: T;
+  onChange: (value: T) => void;
+  accessibilityLabel: string;
+}
+
+/** The first choice on the Decide tab, set as large as it matters: one word to a tile. */
+export function Tiles<T extends string>({ options, value, onChange, accessibilityLabel }: TilesProps<T>) {
+  const small = useWindowDimensions().width < 350;
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} style={styles.tiles}>
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            accessibilityRole="radio"
+            accessibilityLabel={o.label}
+            accessibilityState={{ selected: on, checked: on }}
+            aria-checked={on}
+            onPress={() => onChange(o.value)}
+            style={pressFx([styles.tile, on ? styles.tileOn : null])}>
+            {on ? <PlateShade /> : null}
+            <View style={styles.tileArt} aria-hidden>
+              <Svg width={92} height={92} viewBox="0 0 24 24">
+                <Path d={o.art} fill={on ? colors.onPlate : colors.ink} opacity={on ? 0.12 : 0.1} />
+              </Svg>
+            </View>
+            <Text numberOfLines={1} adjustsFontSizeToFit style={[type.tile, small ? styles.tileSmall : null, on ? styles.onPlateText : styles.tileOff]}>
+              {o.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------- StockTile
+
+export interface StockTileProps {
+  label: string;
+  onRemove: () => void;
+}
+
+/** One thing in the fridge, on its own block. Two to a row, so most names fit in full. */
+export function StockTile({ label, onRemove }: StockTileProps) {
+  return (
+    <View style={styles.stock}>
+      <Text numberOfLines={2} style={[type.rowTitle, styles.stockName]}>
+        {label}
+      </Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${label}`} onPress={onRemove} style={pressFx(styles.stockRemove)}>
+        <Icon name="close" size={16} color={colors.inkSoft} />
+      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  chip: {
-    height: layout.touch,
-    paddingHorizontal: 16,
-    borderRadius: radii.chip,
-    backgroundColor: colors.page,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    ...borders.control,
-  },
-  chipOn: { backgroundColor: colors.stone, borderColor: colors.stone },
-  chipOnText: { color: colors.onDark },
+  onPlateText: { color: colors.onPlate },
+  chip: { minHeight: layout.touch, paddingHorizontal: 16, backgroundColor: colors.key, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  chipOn: { backgroundColor: colors.chosen },
+  chipOnText: { color: colors.onPlate },
   chipRemovable: { paddingLeft: 16, paddingRight: 12 },
 
-  track: {
-    flexDirection: 'row',
-    gap: 4,
-    padding: 4,
-    backgroundColor: colors.parchmentDeep,
-    borderRadius: radii.track,
-    ...borders.control,
-  },
-  segment: { flex: 1, height: layout.touch, borderRadius: radii.segment, alignItems: 'center', justifyContent: 'center' },
-  segmentOn: { backgroundColor: colors.page },
+  track: { flexDirection: 'row', gap: spacing.seam },
+  segment: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.key },
+  segmentOn: { backgroundColor: colors.chosen },
 
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  stepButton: {
-    width: layout.touch,
-    height: layout.touch,
-    borderRadius: radii.button,
-    backgroundColor: colors.page,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...borders.control,
-  },
-  stepValue: { minWidth: 58, textAlign: 'center', color: colors.ink, fontFamily: bodyFamily('extraBold') },
-  stepValueLarge: { minWidth: 36, fontSize: 19, lineHeight: 24 },
+  stepButton: { width: layout.touch, height: layout.touch, backgroundColor: colors.key, alignItems: 'center', justifyContent: 'center' },
+  stepValue: { minWidth: 70, textAlign: 'center' },
+  stepValueLarge: { ...type.figure, minWidth: 44 },
 
   switchTarget: { width: 60, height: layout.touch, justifyContent: 'center' },
-  switchTrack: { width: 60, height: 32, borderRadius: 16, paddingHorizontal: 4, backgroundColor: colors.lineStrong, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' },
-  switchTrackOn: { backgroundColor: colors.gold, justifyContent: 'flex-end' },
-  switchKnob: { width: 24, height: 24, borderRadius: 12, backgroundColor: colors.page },
-  switchKnobOn: { backgroundColor: colors.ink },
+  switchTrack: { width: 60, height: 30, padding: 4, backgroundColor: colors.lineStrong, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' },
+  switchTrackOn: { backgroundColor: colors.accent, justifyContent: 'flex-end' },
+  switchKnob: { width: 24, height: 22, backgroundColor: colors.plate },
+  switchKnobOn: { backgroundColor: colors.onAccent },
 
   slider: { height: layout.touch, justifyContent: 'center' },
-  sliderRail: { height: 8, borderRadius: 4, backgroundColor: colors.parchmentDeep, overflow: 'hidden', ...borders.control },
-  sliderFill: { height: '100%', backgroundColor: colors.ember },
-  sliderThumb: {
-    position: 'absolute',
-    top: (layout.touch - THUMB) / 2,
-    width: THUMB,
-    height: THUMB,
-    borderRadius: THUMB / 2,
-    backgroundColor: colors.ember,
-    borderWidth: 1.5,
-    borderColor: colors.ink,
-  },
+  sliderRail: { height: 6, backgroundColor: colors.lineStrong, overflow: 'hidden' },
+  sliderFill: { height: '100%', backgroundColor: colors.accent },
+  sliderThumb: { position: 'absolute', top: (layout.touch - 30) / 2, width: THUMB, height: 30, backgroundColor: colors.plate },
 
   field: { gap: 6 },
-  labelOnDark: { color: colors.onDarkSoft },
-  input: { paddingHorizontal: 16, paddingVertical: 0, borderRadius: radii.input, backgroundColor: colors.page, ...borders.control },
+  labelOnPlate: { color: colors.onPlateSoft },
+  input: { paddingHorizontal: 14, paddingVertical: 0, borderRadius: 0, backgroundColor: colors.trough, ...borders.control },
+  inputFocused: { borderBottomColor: colors.accent },
 
-  disc: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: colors.parchmentDeep,
-    borderWidth: 1,
-    borderColor: colors.ink,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-  },
-  discText: { color: colors.ink, fontFamily: bodyFamily('extraBold') },
+  disc: { width: 30, flexShrink: 0 },
+
+  tiles: { flexDirection: 'row', gap: spacing.seam },
+  tile: { flex: 1, minHeight: 108, backgroundColor: colors.slab, justifyContent: 'flex-end', paddingHorizontal: 14, paddingBottom: 8, overflow: 'hidden', borderBottomWidth: 5, borderBottomColor: colors.key },
+  tileOn: { backgroundColor: colors.plate, borderBottomColor: colors.accent },
+  tileOff: { color: colors.inkSoft },
+  tileSmall: { fontSize: 32, lineHeight: 34 },
+  tileArt: { position: 'absolute', right: -16, top: -18 },
+
+  stock: { flexGrow: 1, flexBasis: '48%', maxWidth: '50%', minHeight: 52, paddingLeft: 16, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.slab },
+  stockName: { flex: 1, minWidth: 0, paddingVertical: 8 },
+  stockRemove: { width: 48, minHeight: 52, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
 });

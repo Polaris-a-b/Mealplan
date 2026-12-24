@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { api, errorMessage, isMock, type FridgeIdea } from '@/data';
 import { useFridge, usePrefs } from '@/state';
-import { Body, Busy, Card, CardRow, Chip, Field, H1, H2, PrimaryButton, RowTitle, Screen, SecondaryButton, Small, Tag } from '@/ui';
+import { Body, Busy, Card, CardRow, Field, H1, H2, PrimaryButton, RowTitle, Screen, SecondaryButton, Small, StockTile, Tag } from '@/ui';
 
 const IDEA_LIMIT = 3;
 /**
@@ -103,7 +103,7 @@ export default function FridgeScreen() {
       ) : (
         <View style={styles.chips}>
           {items.map((item) => (
-            <Chip key={item} label={item} onRemove={() => remove(item)} />
+            <StockTile key={item} label={item} onRemove={() => remove(item)} />
           ))}
         </View>
       )}
@@ -114,7 +114,7 @@ export default function FridgeScreen() {
           <Small>Once I know what you have, I&apos;ll list what it makes, with the shortest shopping list first.</Small>
         ) : error ? (
           <View style={styles.retry}>
-            <Small tone="ember">{error}</Small>
+            <Small tone="warn">{error}</Small>
             <SecondaryButton label="Try again" onPress={() => setAttempt((n) => n + 1)} />
           </View>
         ) : ideas.length > 0 ? (
@@ -157,9 +157,9 @@ export default function FridgeScreen() {
 
 const styles = StyleSheet.create({
   title: { gap: 6 },
-  addRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  addRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 3 },
   addField: { flex: 1, minWidth: 0 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   ideas: { gap: 12, marginTop: 8 },
   retry: { gap: 12 },
   rowText: { flex: 1, minWidth: 0, gap: 2 },

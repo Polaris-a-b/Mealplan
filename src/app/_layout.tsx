@@ -1,26 +1,27 @@
 import '@/global.css';
 
 import { useFonts } from 'expo-font';
-import { DefaultTheme, Stack, ThemeProvider, type Theme } from 'expo-router';
+import { DarkTheme, Stack, ThemeProvider, type Theme } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { StoreProvider, useHydrated } from '@/state';
 import { colors, fontAssets, fonts } from '@/theme';
+import { useWebKeys } from '@/ui';
 
 // Hold the splash until the fonts and the saved state are in, so nothing jumps.
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 const navigationTheme: Theme = {
-  ...DefaultTheme,
+  ...DarkTheme,
   colors: {
-    ...DefaultTheme.colors,
-    background: colors.parchment,
-    card: colors.page,
+    ...DarkTheme.colors,
+    background: colors.ground,
+    card: colors.slab,
     text: colors.ink,
-    border: colors.ink,
-    primary: colors.stoneDeep,
+    border: colors.trough,
+    primary: colors.accent,
   },
   fonts: {
     regular: { fontFamily: fonts.body.regular, fontWeight: 'normal' },
@@ -33,6 +34,7 @@ const navigationTheme: Theme = {
 function Routes() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
   const hydrated = useHydrated();
+  useWebKeys();
   // If a font file fails, carry on with system fonts instead of a stuck splash.
   const ready = (fontsLoaded || fontError != null) && hydrated;
 
@@ -43,7 +45,7 @@ function Routes() {
   if (!ready) return null;
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.parchment } }}>
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.ground } }}>
       <Stack.Screen name="(tabs)" options={{ title: "Mom's Kitchen" }} />
       <Stack.Screen name="dish" options={{ title: 'The pick' }} />
       <Stack.Screen name="cook" options={{ title: 'Cook it' }} />
@@ -64,7 +66,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={navigationTheme}>
       <StoreProvider>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
         <Routes />
       </StoreProvider>
     </ThemeProvider>

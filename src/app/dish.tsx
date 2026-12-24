@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { capitalize, dollars, weekdayLong, wholeDollars, type Dish } from '@/data';
 import { useCurrentDish, useDecide, usePrefs } from '@/state';
-import { spacing } from '@/theme';
+import { colors, spacing } from '@/theme';
 import { BackLink, Busy, Card, CardTitle, Chip, DishDiagram, H2, Note, PrimaryButton, Screen, SecondaryButton, Small, TextLink } from '@/ui';
 
 /** "Thai · 30 min · halal": the diets shown are the ones this person keeps. */
@@ -51,9 +51,9 @@ export default function DishScreen() {
 
       <DishDiagram name={dish.name} figNo={figNo} parts={dish.parts} style={styles.diagram} />
 
-      <Card variant="stone" style={styles.pick}>
-        <CardTitle>{dish.name}</CardTitle>
-        <Small tone="onDarkSoft" weight="bold" style={styles.meta}>
+      <Card variant="plate" style={styles.pick}>
+        <CardTitle style={styles.name}>{dish.name}</CardTitle>
+        <Small tone="onPlateSoft" weight="bold" style={styles.meta}>
           {metaLine(dish, prefs.diets)}
         </Small>
         <Note bare live style={styles.why}>
@@ -72,7 +72,7 @@ export default function DishScreen() {
         {dish.alternates.length > 0 ? (
           <View style={styles.chips}>
             {dish.alternates.map((o) => (
-              <Chip key={o.id} label={o.name} accessibilityLabel={`Switch to ${o.name}`} disabled={busy} onPress={() => chooseAlternate(o.id)} />
+              <Chip key={o.id} label={o.name} accessibilityLabel={`Switch to ${o.name}`} disabled={busy} onPress={() => chooseAlternate(o.id)} style={styles.other} />
             ))}
           </View>
         ) : null}
@@ -87,7 +87,7 @@ export default function DishScreen() {
           />
         )}
         {error ? (
-          <Small tone="ember" accessibilityLiveRegion="polite">
+          <Small tone="warn" accessibilityLiveRegion="polite">
             {capReached ? `${error} The fridge and your week stay open, and they never count.` : error}
           </Small>
         ) : null}
@@ -108,14 +108,17 @@ const styles = StyleSheet.create({
   content: { paddingTop: spacing.screenTop },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   diagram: { marginTop: 12 },
-  pick: { marginTop: 14 },
+  // The name plate sits right under the drawing: one card, picture and name.
+  pick: { marginTop: 0, borderTopWidth: 5, borderTopColor: colors.accent },
+  name: { fontSize: 52, lineHeight: 48 },
   meta: { marginTop: 8 },
   why: { marginTop: 12 },
-  how: { marginTop: 26, marginBottom: 12 },
-  choices: { flexDirection: 'row', gap: spacing.md },
+  how: { marginTop: 24, marginBottom: 10 },
+  choices: { flexDirection: 'row', gap: spacing.seam },
   // Pushed to the bottom of a tall screen, as in the prototype.
   rest: { marginTop: 'auto', paddingTop: spacing.xxl },
-  chips: { marginTop: 10, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  chips: { marginTop: 10, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.seam },
+  other: { flexGrow: 1 },
   another: { marginTop: 6 },
   busy: { marginTop: 6, minHeight: 44 },
   capRow: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.xl },

@@ -89,5 +89,5 @@ const styles = StyleSheet.create({
   done: { gap: spacing.xs },
   confirmRow: { flexDirection: 'row', gap: spacing.sm },
   flex: { flex: 1 },
-  email: { fontFamily: bodyFamily('extraBold'), color: colors.stoneDeep },
+  email: { fontFamily: bodyFamily('extraBold'), color: colors.link },
 });

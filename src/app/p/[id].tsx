@@ -17,7 +17,6 @@ const NOTES = {
   done: "That's settled. I've put it on the table plan.",
 } as const;
 
-const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 
 const DIET_PHRASE: Record<PotluckDiet, string> = {
   Vegetarian: 'one vegetarian',
@@ -36,13 +35,10 @@ function inviteLine(p: Potluck): string {
   return `${base} ${diets.charAt(0).toUpperCase()}${diets.slice(1)}.`;
 }
 
-/** "Main, one open spot" or "Side, second open spot". */
+/** "Main, one open spot" or "Side, 3 open spots". */
 function spotLabel(slot: Slot, open: readonly Slot[]): string {
-  const same = open.filter((s) => s.kind === slot.kind);
-  const kind = SLOT_LABEL[slot.kind];
-  if (same.length === 1) return `${kind}, one open spot`;
-  const at = same.findIndex((s) => s.id === slot.id);
-  return `${kind}, ${ORDINALS[at] ?? `number ${at + 1}`} open spot`;
+  const count = open.filter((s) => s.kind === slot.kind).length;
+  return `${SLOT_LABEL[slot.kind]}, ${count === 1 ? 'one open spot' : `${count} open spots`}`;
 }
 
 export default function PotluckGuestScreen() {
@@ -113,7 +109,7 @@ export default function PotluckGuestScreen() {
   if (!potluck) {
     return (
       <Screen>
-        {cameFromApp ? <BackLink label={backLabel} fallback="/week" /> : <Wordmark size={18} />}
+        {cameFromApp ? <BackLink label={backLabel} fallback="/week" /> : <Wordmark size={22} />}
         {loading ? (
           <Busy label="Finding the table" />
         ) : (
@@ -239,7 +235,7 @@ export default function PotluckGuestScreen() {
         <BackLink label={backLabel} fallback="/week" />
       ) : (
         <View style={styles.brand}>
-          <Wordmark size={18} />
+          <Wordmark size={22} />
         </View>
       )}
       <View style={styles.title}>
@@ -272,7 +268,7 @@ export default function PotluckGuestScreen() {
             {`You're down for ${myClaim.dish}${myClaim.name ? `, ${myClaim.name}` : ''}. ${host || 'The host'} can see it.`}
           </Body>
           {myClaim.warning ? (
-            <Small tone="ember" weight="bold">
+            <Small tone="warn" weight="bold">
               {myClaim.warning}
             </Small>
           ) : null}
@@ -289,7 +285,7 @@ export default function PotluckGuestScreen() {
               onPress={() => void release()}
             />
           ) : null}
-          {error ? <Small tone="ember">{error}</Small> : null}
+          {error ? <Small tone="warn">{error}</Small> : null}
         </View>
         {hostLink}
       </Screen>
@@ -314,13 +310,14 @@ export default function PotluckGuestScreen() {
 
       <H2 boxStyle={styles.sectionTitle}>Pick an open spot</H2>
       <View accessibilityRole="radiogroup" accessibilityLabel="Open spots" style={styles.spots}>
-        {open.map((slot) => (
+        {/* One choice for each kind: two open mains are the same thing to a guest. */}
+        {open.filter((slot, i) => open.findIndex((s) => s.kind === slot.kind) === i).map((slot) => (
           <Chip
             key={slot.id}
             role="radio"
             label={SLOT_LABEL[slot.kind]}
             accessibilityLabel={spotLabel(slot, open)}
-            selected={slot.id === selected.id}
+            selected={slot.kind === selected.kind}
             onPress={() => pick(slot.id)}
             style={styles.spot}
           />
@@ -331,7 +328,11 @@ export default function PotluckGuestScreen() {
       <Field
         label="What will you bring"
         value={dish}
-        onChangeText={setDish}
+        onChangeText={(text) => {
+          setDish(text);
+          // What I said was about my own suggestion, so it goes when the dish changes.
+          if (turn > 0 && note !== NOTES.empty) setNote(NOTES.ask);
+        }}
         placeholder="e.g. veggie chili"
         autoCapitalize="sentences"
         returnKeyType="done"
@@ -347,7 +348,7 @@ export default function PotluckGuestScreen() {
 
       <Note live>{note}</Note>
 
-      {error ? <Small tone="ember">{error}</Small> : null}
+      {error ? <Small tone="warn">{error}</Small> : null}
 
       <PrimaryButton label="I'll bring this" onPress={claim} loading={claiming} />
 
@@ -360,9 +361,9 @@ const styles = StyleSheet.create({
   brand: { height: 30, justifyContent: 'center' },
   title: { gap: 6 },
   sectionTitle: { marginTop: 8 },
-  spots: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  spots: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   // Three to a row, as in a 3-column grid.
-  spot: { flexBasis: '30%', flexGrow: 1, maxWidth: '32%', paddingHorizontal: 8 },
+  spot: { flexBasis: '48%', flexGrow: 1, paddingHorizontal: 8 },
   hint: { marginTop: -6 },
   confirm: { gap: 12 },
   hostLink: { marginTop: 'auto' },

@@ -1,22 +1,33 @@
-/* Web only. Shared rules from the design spec; colours mirror src/theme/tokens.ts. */
+/* Web only. Colours mirror src/theme/tokens.ts. */
 html,
 body {
-  background: #eadfc2;
+  background: #15181b;
+  color-scheme: dark;
 }
 :focus-visible {
-  outline: 3px solid #2f5d8a;
+  outline: 3px solid #7cc7ff;
   outline-offset: 2px;
+  /* Above the next block, which starts only 3px away. */
+  z-index: 2 !important;
+  /* A dark edge on both sides of the ring, so it also shows on white plates and on orange. */
+  box-shadow: 0 0 0 2px #0b0d0f, 0 0 0 7px #0b0d0f !important;
+}
+/* A focused input lights its own floor; the ring would only double it. */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: none !important;
 }
 ::selection {
-  background: #e0a93a;
-  color: #2a2420;
+  background: #ff7a1f;
+  color: #1a0e04;
 }
 input,
 textarea {
-  caret-color: #b84a14;
-  accent-color: #b84a14;
+  caret-color: #ff7a1f;
+  accent-color: #ff7a1f;
 }
 ::placeholder {
-  color: #5b4e3e;
+  color: #aeb7bf;
   opacity: 1;
 }

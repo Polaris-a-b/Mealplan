@@ -1,21 +1,21 @@
 import { ActivityIndicator, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { bodyFamily, borders, colors, radii, type } from '@/theme';
+import { bodyFamily, borders, colors, type } from '@/theme';
 
 import { LanternMark } from './icons';
 
 export interface WordmarkProps {
-  /** 22 on the Decide tab (with the lantern), 18 on the guest potluck page (no lantern), 40 on Welcome. */
-  size?: 22 | 18 | 40;
+  /** 26 on the Decide tab (with the lantern), 22 on the guest potluck page (no lantern), 48 on Welcome. */
+  size?: 26 | 22 | 48;
   /** Show the lantern mark. Decide tab only. Default false. */
   mark?: boolean;
 }
 
 /** "Mom's Kitchen" set in the display face. */
-export function Wordmark({ size = 22, mark = false }: WordmarkProps) {
+export function Wordmark({ size = 26, mark = false }: WordmarkProps) {
   return (
     <View style={[styles.wordmark, size >= 40 ? styles.wordmarkLarge : null]}>
-      {mark ? <LanternMark size={size >= 40 ? 56 : 28} /> : null}
+      {mark ? <LanternMark size={size >= 40 ? 60 : 30} /> : null}
       {/* The large Welcome wordmark wraps on very narrow screens instead of being cut off. */}
       <Text numberOfLines={size >= 40 ? undefined : 1} style={[type.wordmark, styles.wordmarkText, { fontSize: size, lineHeight: Math.round(size * 1.1) }]}>
         Mom&apos;s Kitchen
@@ -27,16 +27,16 @@ export function Wordmark({ size = 22, mark = false }: WordmarkProps) {
 export interface BusyProps {
   /** What she is doing, in her words: "Thinking it over", "Writing it down". */
   label: string;
-  onDark?: boolean;
+  onPlate?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
 /** Inline loading line: a small spinner and a sentence. Announced politely. */
-export function Busy({ label, onDark, style }: BusyProps) {
+export function Busy({ label, onPlate, style }: BusyProps) {
   return (
     <View accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityLiveRegion="polite" style={[styles.busy, style]}>
-      <ActivityIndicator color={onDark ? colors.onDark : colors.ink} />
-      <Text style={[type.small, onDark ? { color: colors.onDarkSoft } : null]}>{label}</Text>
+      <ActivityIndicator color={onPlate ? colors.onPlate : colors.accent} />
+      <Text style={[type.small, onPlate ? { color: colors.onPlateSoft } : null]}>{label}</Text>
     </View>
   );
 }
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   wordmarkText: { flexShrink: 1 },
   busy: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 },
   manual: { gap: 6 },
-  manualBox: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: radii.input, backgroundColor: colors.page, ...borders.control },
+  manualBox: { paddingVertical: 10, paddingHorizontal: 12, backgroundColor: colors.trough, ...borders.control },
   manualText: { color: colors.ink, fontFamily: bodyFamily('medium'), userSelect: 'text' },
 });
 

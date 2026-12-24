@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { capitalize, dayKey, dollars, numberWord, weekdayShort, wholeDollars, type LogEntry, type PotluckRef } from '@/data';
 import { useLog, usePotlucks, type WeekSummary } from '@/state';
-import { bodyFamily, colors, type } from '@/theme';
+import { colors, type } from '@/theme';
 import { Body, Card, CardRow, H1, H2, Icon, Note, PrimaryButton, RowTitle, Screen, Small, Tag, TextLink } from '@/ui';
 
 /** The cook's one line on the week, e.g. "Five meals this week. You cooked three of them and kept about $48 in your pocket." */
@@ -29,16 +29,16 @@ function LogRow({ entry, today }: { entry: LogEntry; today: string }) {
   const detail = detailLine(entry, today);
   const tag = entry.how === 'cooked' ? 'Cooked' : 'Ate out';
   return (
-    <CardRow minHeight={68}>
+    <CardRow minHeight={76} style={styles.log}>
       <View style={styles.day}>
-        <Text style={[type.small, styles.dayName]}>{weekdayShort(entry.day)}</Text>
-        <Text style={[type.small, styles.dayMeal]}>{entry.meal}</Text>
+        <Text style={type.figure}>{weekdayShort(entry.day)}</Text>
+        <Text style={type.caption}>{entry.meal}</Text>
       </View>
       <View style={styles.rowText}>
         <RowTitle>{entry.dish}</RowTitle>
         {detail ? <Small>{detail}</Small> : null}
       </View>
-      <Tag label={tag} variant={entry.how === 'cooked' ? 'have' : 'buy'} />
+      <Tag label={tag} variant={entry.how === 'cooked' ? 'have' : 'buy'} style={styles.tag} />
     </CardRow>
   );
 }
@@ -104,9 +104,9 @@ export default function WeekScreen() {
 
 const styles = StyleSheet.create({
   title: { gap: 6 },
-  day: { width: 48 },
-  dayName: { color: colors.ink, fontFamily: bodyFamily('extraBold') },
-  dayMeal: { color: colors.inkSoft },
-  rowText: { flex: 1, minWidth: 0, gap: 2 },
+  log: { paddingVertical: 0, paddingLeft: 0, gap: 10, alignItems: 'stretch' },
+  day: { width: 66, paddingLeft: 10, justifyContent: 'center', backgroundColor: colors.key },
+  rowText: { flex: 1, minWidth: 0, gap: 2, justifyContent: 'center' },
+  tag: { alignSelf: 'center' },
   potlucks: { gap: 12 },
 });

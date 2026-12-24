@@ -24,7 +24,7 @@ export default function WelcomeScreen() {
   return (
     <Screen>
       <View style={styles.mark}>
-        <Wordmark size={40} mark />
+        <Wordmark size={48} mark />
       </View>
 
       <H1>I&apos;ll decide what you eat</H1>

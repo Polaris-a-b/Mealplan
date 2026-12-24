@@ -20,7 +20,7 @@ export type IconName =
   | 'people'
   | 'cloche';
 
-/** Path data on a 24 x 24 grid, ink line work with round caps and joins. */
+/** Path data on a 24 x 24 grid, line work with square ends. */
 const PATHS: Record<Exclude<IconName, 'you' | 'pin' | 'clock' | 'people'>, string> = {
   decide: 'M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 11h20M9 7c-1-1.5 1-2.5 0-4M15 7c-1-1.5 1-2.5 0-4',
   fridge: 'M6 3h12v18H6zM6 10h12M9.5 6v1.5M9.5 13v3',
@@ -42,12 +42,12 @@ export interface IconProps {
   size?: number;
   /** Stroke colour. Default ink. */
   color?: string;
-  /** Default 1.75 (the tab bar uses 2). */
+  /** Default 2. */
   strokeWidth?: number;
 }
 
 /** Decorative by default: hidden from screen readers. Label the control that holds it. */
-export function Icon({ name, size = 22, color = colors.ink, strokeWidth = 1.75 }: IconProps) {
+export function Icon({ name, size = 22, color = colors.ink, strokeWidth = 2 }: IconProps) {
   return (
     <Svg
       width={size}
@@ -56,8 +56,8 @@ export function Icon({ name, size = 22, color = colors.ink, strokeWidth = 1.75 }
       fill="none"
       stroke={color}
       strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       aria-hidden>
@@ -93,7 +93,7 @@ export interface LanternMarkProps {
   size?: number;
 }
 
-/** The lantern beside the wordmark. Decide tab only. */
+/** The lantern beside the wordmark. */
 export function LanternMark({ size = 28 }: LanternMarkProps) {
   return (
     <Svg
@@ -103,8 +103,8 @@ export function LanternMark({ size = 28 }: LanternMarkProps) {
       fill="none"
       stroke={colors.ink}
       strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       aria-hidden>
@@ -115,8 +115,8 @@ export function LanternMark({ size = 28 }: LanternMarkProps) {
       <Path d="M9 24v4M21 24v4" />
       <Path
         d="M15 21c-2.2 0-3-1.6-3-3 0-2 2-3 3-5.5 1 2.5 3 3.5 3 5.5 0 1.4-.8 3-3 3z"
-        fill={colors.gold}
-        stroke={colors.emberDeep}
+        fill={colors.accent}
+        stroke={colors.accent}
         strokeWidth={1.5}
       />
     </Svg>

@@ -3,125 +3,127 @@
 <head>
 <meta charset="utf-8">
 <title>Mom's Kitchen</title>
-<meta name="claude:search" content="The website for Mom's Kitchen, a hobby phone app that decides what you eat for lunch or dinner, then helps you cook it or eat out. Visitors can try the working app in a drawn phone frame and read how fridge suggestions, potlucks by link and the free and supporter plans work. It looks like an illustrated field cookbook: parchment pages, ink line drawings, an ember button and gold lantern light.">
+<meta name="claude:search" content="The website for Mom's Kitchen, a hobby phone app that decides what you eat for lunch or dinner, then helps you cook it or eat out. Visitors can try the working app in a drawn phone frame and read how fridge suggestions, potlucks by link and the free and supporter plans work. It looks like a tactical game menu: charcoal slabs, white plates, huge condensed headings, one orange accent and a dialogue box where Mom talks.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mom's Kitchen decides what you eat for lunch or dinner, then helps you cook it or eat out. It starts from what's in your fridge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&amp;family=Alegreya+SC:wght@700&amp;family=Alegreya+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme: light dark;
-  --ground: light-dark(#EADFC2, #223430);
-  --ground-deep: light-dark(#DCCDA6, #2A2420);
-  --page: light-dark(#F4ECD6, #2E4640);
-  --ink: light-dark(#2A2420, #F4ECD6);
-  --ink-soft: light-dark(#5B4E3E, #C9D3C4);
-  --line: light-dark(#CBB88E, #8A7448);
-  --line-strong: light-dark(#8A7448, #CBB88E);
-  --link: light-dark(#223430, #F3E0A8);
-  --link-hover: light-dark(#14211E, #E0A93A);
-  --focus: light-dark(#2F5D8A, #F3E0A8);
-  --deep: light-dark(#223430, #2A2420);
-  --fill-page: light-dark(#F4ECD6, #2E4640);
-  --fill-wash: light-dark(#F1D2B8, #8F3A10);
-  --shadow: light-dark(rgba(60,45,20,0.35), rgba(0,0,0,0.55));
-  --serif: Alegreya, Georgia, serif;
-  --sans: 'Alegreya Sans', system-ui, sans-serif;
-  --sc: 'Alegreya SC', Georgia, serif;
+  color-scheme: dark;
+  --ground:#15181B; --trough:#0B0D0F; --slab:#22272C; --key:#343B42; --line:#3B434A;
+  --ink:#F2F4F5; --ink-soft:#AEB7BF;
+  --accent:#FF7A1F; --accent-deep:#DB5F0A; --accent-text:#FF9A57; --accent-wash:#43260F; --on-accent:#1A0E04;
+  --plate:#EEF0F1; --plate-shade:#DFE3E5; --on-plate:#14171A; --on-plate-soft:#4B545C;
+  --good:#8AD6A6; --good-wash:#173426; --focus:#7CC7FF;
+  --yolk:#FFC531; --broth:#FFB27A; --leaf:#5FB37F; --outline:#0B0D0F;
+  --lean:14px; --seam:3px;
+  --font:Archivo, 'Helvetica Neue', Arial, sans-serif;
 }
-[data-theme="light"]{color-scheme: light}
-[data-theme="dark"]{color-scheme: dark}
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:var(--ground)}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;overflow-x:hidden}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;overflow-x:hidden}
 @media (max-width:599px){body{font-size:16px}}
 img,svg,iframe{max-width:100%}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--link-hover)}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--accent-text)}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-::selection{background:#E0A93A;color:#2A2420}
-h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0}
+::selection{background:var(--accent);color:var(--on-accent)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.9;word-spacing:.06em}
+h3{font-weight:800;font-stretch:75%;line-height:1.1}
 p{margin:0 0 14px}
-.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--page);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:10px 16px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+.skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--plate);color:var(--on-plate);padding:10px 16px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
 .skip:focus{top:12px}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 32px}
 @media (max-width:599px){.wrap{padding:0 20px}}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);font-family:var(--sans);font-weight:800;text-decoration:none;line-height:1.1;padding:0 18px}
-.btn:hover{filter:brightness(0.96)}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:#B84A14;color:#FFFFFF;box-shadow:0 8px 18px -8px rgba(143,58,16,0.5)}
-.btn-primary:hover{color:#FFFFFF}
-.btn-secondary{background:var(--page);color:var(--ink);min-height:52px;font-size:17px}
-.btn-secondary:hover{color:var(--ink)}
-.text-btn{background:none;border:0;padding:0 4px;min-height:44px;color:var(--link);font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.text-btn:hover{color:var(--link-hover)}
+/* Buttons: solid blocks. The main one ends in a leaning darker plate. */
+.btn{display:inline-flex;align-items:center;min-height:52px;font-weight:800;font-size:17px;text-decoration:none;line-height:1.1;padding:0 22px}
+.btn:active{transform:translateY(2px)}
+.btn-primary{background:linear-gradient(104deg,var(--accent) calc(100% - 46px),var(--accent-deep) calc(100% - 45px));color:var(--on-accent);padding-right:66px;position:relative}
+.btn-primary::after{content:"";position:absolute;right:17px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--on-accent);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.btn-primary:hover{color:var(--on-accent);filter:brightness(1.08)}
+.btn-secondary{background:var(--key);color:var(--ink)}
+.btn-secondary:hover{background:#414A52;color:var(--ink)}
+.text-btn{background:none;border:0;padding:0 4px;min-height:44px;color:var(--ink);font-weight:700;font-size:16px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:2px}
+.text-btn:hover{color:var(--accent-text)}
 .text-btn:disabled{opacity:.6;cursor:default}
 
 /* Header */
-.site-header{background:var(--ground)}
-@media (min-width:760px){.site-header{position:sticky;top:0;z-index:10}}
-.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:8px}
-.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:800;font-size:23px;line-height:1}
+.site-header{background:var(--trough)}
+@media (min-width:860px){.site-header{position:sticky;top:0;z-index:10}}
+.bar{display:flex;align-items:stretch;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:12px;min-height:64px;color:var(--ink);text-decoration:none;font-weight:900;font-stretch:62%;font-size:27px;line-height:1;word-spacing:.06em}
 .brand:hover{color:var(--ink)}
 .brand svg{flex:none}
-.site-nav{margin-left:auto}
-.site-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
-.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
-.site-nav a:hover{background:var(--page);color:var(--ink)}
-.bar .btn-primary{font-size:16px}
-@media (max-width:759px){
-  .bar{gap:4px 12px}
-  .bar .btn-primary{margin-left:auto;padding:0 14px}
-  .site-nav{order:3;margin-left:-8px;flex-basis:calc(100% + 8px);overflow-x:auto}
-  .site-nav a{padding:0 8px}
+.site-nav{margin-left:auto;margin-right:20px;display:flex}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex}
+.site-nav a{display:inline-flex;align-items:center;height:100%;min-height:48px;padding:0 16px;color:var(--ink-soft);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 var(--accent)}
+.site-nav a:hover{color:var(--ink);background:var(--slab);box-shadow:inset 0 -4px 0 var(--accent)}
+.bar .btn-primary{min-height:64px;margin-right:-32px;font-size:16px}
+@media (max-width:859px){
+  .brand{font-size:23px;gap:10px}
+  .bar .btn-primary{margin-left:auto;margin-right:-20px;padding:0 48px 0 14px;font-size:15px;background:linear-gradient(104deg,var(--accent) calc(100% - 36px),var(--accent-deep) calc(100% - 35px))}
+  .bar .btn-primary::after{right:13px}
+  .site-nav{order:3;margin:0 -20px;flex-basis:calc(100% + 40px);background:var(--slab)}
+  .site-nav ul{width:100%}
+  .site-nav li{flex:1 1 auto}
+  .site-nav a{width:100%;justify-content:center;padding:0 6px;font-size:15px}
 }
-.double-rule{height:12px;padding-top:5px}
-.double-rule>div{height:7px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+@media (min-width:600px) and (max-width:859px){.bar .btn-primary.btn-primary{margin-right:-32px}.bar .site-nav{margin:0 -32px;flex-basis:calc(100% + 64px)}}
 
 /* Sections */
 section{scroll-margin-top:84px}
-.section{padding:72px 0}
-.section-alt{background:var(--ground-deep)}
-.section h2{font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.15;padding-bottom:6px;border-bottom:1px solid var(--ink);margin-bottom:24px}
-.intro{max-width:62ch;color:var(--ink-soft)}
+.section{padding:88px 0;position:relative}
+@media (max-width:599px){.section{padding:60px 0}}
+.section-alt{background:var(--trough)}
+.section h2{font-size:clamp(46px,7.4vw,96px);margin-bottom:22px}
+.intro{max-width:58ch;color:var(--ink-soft);font-size:18px}
 .soft{color:var(--ink-soft)}
-.note{background:#F3E0A8;color:#2A2420;border:1px solid #8A7448;border-radius:4px;padding:12px 16px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;line-height:1.3;margin:0}
-.tag{display:inline-block;font-family:var(--sc);font-weight:700;font-size:14px;letter-spacing:0.04em;padding:1px 7px;border-radius:3px;border:1.5px solid;line-height:1.35;white-space:nowrap}
-.tag-have{color:#34491F;background:#DDE5C8;border-color:#34491F}
-.tag-buy{color:#8F3A10;background:#F1D2B8;border-color:#8F3A10}
-.card{background:var(--page);border:1.5px solid var(--ink);border-radius:8px;box-shadow:0 1px 0 rgba(42,36,32,0.06),0 10px 24px -14px var(--shadow)}
+
+/* Mom talking: a dialogue box with her name plate */
+.note{position:relative;background:var(--trough);color:var(--ink);padding:26px 20px 20px;margin:22px 0 0;font-weight:500;font-size:20px;line-height:1.35}
+.section-alt .note{background:var(--slab)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note .who{position:absolute;left:0;top:-16px;padding:6px 24px 6px 20px;background:linear-gradient(104deg,var(--accent) 11px,var(--plate) 12px);color:var(--on-plate);font-weight:900;font-stretch:62%;font-size:19px;line-height:1;text-transform:uppercase;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+
+.tag{flex:none;font-weight:700;font-size:14px;line-height:1;padding:8px 10px;white-space:nowrap}
+.tag-have{color:var(--good);background:var(--good-wash)}
+.tag-buy{color:var(--ink);background:var(--key)}
 figure{margin:0}
-figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size:15px;color:var(--ink-soft);margin-top:12px}
+figcaption{font-weight:500;font-size:15px;color:var(--ink-soft);padding:0 20px 18px}
+.plan{background:linear-gradient(104deg,var(--slab) 62%,#282E34 calc(62% + 1px))}
 .drawing{display:block;width:100%;height:auto;color:var(--ink)}
-.drawing text{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;fill:currentColor}
+.drawing text{font-family:var(--font);font-weight:700;fill:currentColor}
 
 /* Hero */
-.hero{padding:48px 0 72px}
-.hero-grid{display:grid;gap:40px;align-items:center}
-@media (min-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
-.hero h1{font-weight:800;font-size:clamp(40px,6vw,66px);line-height:1.04;margin-bottom:22px}
-.lead{font-size:19px;line-height:1.5;max-width:34ch;color:var(--ink)}
+.hero{position:relative;padding:64px 0 88px;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;gap:48px;align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,auto);gap:56px}}
+@media (max-width:599px){.hero{padding:40px 0 60px}}
+.hero h1{font-size:clamp(68px,10.6vw,152px);line-height:.86;margin-bottom:26px}
+.lead{font-size:20px;line-height:1.5;max-width:44ch;color:var(--ink)}
 @media (max-width:599px){.lead{font-size:18px}}
-.hero .note{max-width:30ch;margin:26px 0 28px}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.hero .note{max-width:440px;margin:40px 0 26px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 .hero-actions .soft{margin:0;font-size:16px}
 
-.stage{background:var(--ground-deep);border:1.5px solid var(--ink);border-radius:10px;padding:28px 20px 18px;display:flex;flex-direction:column;align-items:center;scroll-margin-top:84px}
-.phone-wrap{--s:1;width:calc(426px * var(--s));height:calc(816px * var(--s))}
-.phone{width:426px;transform:scale(var(--s));transform-origin:top left;background:var(--page);border:2px solid var(--ink);border-radius:42px;padding:16px 16px 16px;position:relative;box-shadow:0 1px 0 rgba(42,36,32,0.06),0 22px 40px -22px var(--shadow)}
-.phone::before{content:"";position:absolute;top:6px;left:50%;width:56px;height:4px;margin-left:-28px;border-radius:2px;background:var(--ink);opacity:.55}
-.screen{border:1.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#EADFC2;position:relative}
-.screen iframe{display:block;width:390px;height:780px;border:0;background:transparent}
-.screen-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5B4E3E;font-size:16px;pointer-events:none}
-.screen iframe{position:relative;z-index:1}
-.demo-caption{max-width:426px;margin:16px auto 0;text-align:center;color:var(--ink-soft);font-size:15px}
+/* The demo: a plain black handset, so the app inside is what you look at */
+.stage{display:flex;flex-direction:column;align-items:center;scroll-margin-top:84px}
+.phone-wrap{--s:1;width:calc(414px * var(--s));height:calc(804px * var(--s))}
+.phone{width:414px;transform:scale(var(--s));transform-origin:top left;background:#000;border-radius:44px;padding:12px;box-shadow:0 0 0 1px #3B434A,0 40px 80px -30px #000}
+.screen{border-radius:33px;overflow:hidden;background:var(--ground);position:relative}
+.screen iframe{display:block;width:390px;height:780px;border:0;background:transparent;position:relative;z-index:1}
+.screen-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:16px;pointer-events:none}
+.demo-caption{max-width:390px;margin:18px auto 0;text-align:center;color:var(--ink-soft);font-size:15px}
 .demo-caption p{margin:0}
 .restart-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
 .restart-status{font-size:15px;color:var(--ink-soft);min-height:1px}
@@ -129,92 +131,89 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
 @media (min-width:960px) and (max-width:1099px){.phone-wrap{--s:.84}}
 @media (min-width:960px) and (max-height:860px){.phone-wrap{--s:.78}}
 @media (min-width:960px) and (max-height:760px){.phone-wrap{--s:.68}}
-@media (min-width:600px) and (max-width:959px){.stage{max-width:520px;margin:0 auto;width:100%}}
 @media (max-width:599px){
-  .stage{margin:0 -12px;padding:12px 8px 12px;border-radius:10px}
+  .stage{margin:0 -12px}
   .phone-wrap{width:100%;height:auto}
-  .phone{width:100%;transform:none;border-radius:30px;padding:14px 6px 6px}
-  .phone::before{top:5px}
-  .screen{border-radius:24px}
+  .phone{width:100%;transform:none;border-radius:32px;padding:8px}
+  .screen{border-radius:25px}
   .screen iframe{width:100%;height:clamp(560px, calc(100svh - 64px), 780px)}
 }
 
-/* How it works */
-.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:28px;position:relative}
-.step{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 18px;align-items:start}
-.step-icon{width:72px;height:72px;border-radius:50%;background:var(--page);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;gap:2px;color:var(--ink);position:relative;z-index:1}
-.step h3{font-size:24px;font-weight:700;line-height:1.2;margin:8px 0 6px}
-.step p{margin:0;color:var(--ink-soft);max-width:36ch}
-.steps::before{content:"";position:absolute;left:36px;top:36px;bottom:36px;border-left:1.5px solid var(--ink)}
+/* How it works: three blocks side by side */
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:var(--seam)}
+.step{background:var(--slab);padding:26px 24px 28px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start}
+.step-icon{display:flex;color:var(--accent)}
+.step-icon svg{width:52px;height:52px}
+.step-icon svg+svg{display:none}
+.step h3{font-size:30px;margin:2px 0 8px}
+.step p{margin:0;color:var(--ink-soft);max-width:38ch}
 @media (min-width:860px){
-  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-  .steps::before{left:16.66%;right:16.66%;top:36px;bottom:auto;border-left:0;border-top:1.5px solid var(--ink)}
-  .step{grid-template-columns:1fr;justify-items:center;text-align:center}
-  .step p{margin:0 auto}
-  .step:not(:last-child)::after{content:"";position:absolute;top:27px;right:-31px;width:20px;height:20px;background:var(--ink);
-    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3l8 7-8 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3l8 7-8 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:56px;padding:28px 28px 34px}
+  .step-icon svg{width:72px;height:72px}
+  .step-icon svg+svg{display:block;margin-left:14px}
+  .step h3{font-size:36px}
 }
 
 /* Fridge */
-.two-col{display:grid;gap:40px;align-items:center}
+.two-col{display:grid;gap:40px;align-items:start;margin-top:32px}
+.two-col>*{min-width:0}
 @media (min-width:880px){.two-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
-.fridge-has{margin:0 0 18px}
-.fridge-has strong{font-weight:700}
-.make-list{list-style:none;margin:0;padding:0}
-.make-head{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
-.make-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.make-list li:last-child{border-bottom:0}
-.dish-name{font-weight:800;font-size:17px;display:block;line-height:1.25}
+.fridge-has{margin:0 0 24px}
+.make-head{font-size:26px;margin-bottom:12px}
+.make-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--seam)}
+.make-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:var(--slab)}
+.dish-name{font-weight:800;font-size:18px;display:block;line-height:1.25}
 .dish-line{font-size:15px;color:var(--ink-soft);display:block}
 
 /* Potluck */
-.plain-list{margin:0 0 22px;padding:0;list-style:none}
-.plain-list li{position:relative;padding-left:22px;margin-bottom:10px}
-.plain-list li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:1.5px solid var(--ink);transform:rotate(45deg)}
+.plain-list{margin:0 0 40px;padding:0;list-style:none;display:grid;gap:var(--seam)}
+.plain-list li{background:var(--slab);padding:14px 18px}
 
-/* Plans */
-.plans-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:8px;background:var(--page);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 1px 0 rgba(42,36,32,0.06),0 10px 24px -14px var(--shadow)}
-.plans-table caption{text-align:left;font-family:var(--sc);font-weight:700;letter-spacing:.04em;font-size:15px;color:var(--ink-soft);padding-bottom:10px}
-.plans-table th,.plans-table td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line)}
-.plans-table tbody tr:last-child th,.plans-table tbody tr:last-child td{border-bottom:0}
-.plans-table thead th{font-family:var(--serif);font-size:22px;font-weight:700;border-bottom:1.5px solid var(--ink)}
-.plans-table thead th.sup{background:var(--deep);color:#F4ECD6}
-.plans-table tbody th{font-weight:700;width:30%}
-.plans-table td.sup{background:light-dark(rgba(34,52,48,0.06), rgba(0,0,0,0.12))}
-.plans-table .sub{display:block;color:var(--ink-soft);font-size:15px;margin-top:4px}
+/* Plans: the supporter column is the white plate */
+.plans-table{width:100%;border-collapse:separate;border-spacing:0 var(--seam);margin-top:20px}
+.plans-table caption{text-align:left;font-size:16px;color:var(--ink-soft);padding-bottom:10px}
+.plans-table th,.plans-table td{text-align:left;vertical-align:top;padding:18px 20px;background:var(--slab)}
+.plans-table thead td{background:none}
+.plans-table thead th{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:34px;line-height:1}
+.plans-table tbody th{font-weight:700;width:30%;color:var(--ink-soft)}
+.plans-table .sup{background:var(--plate);color:var(--on-plate)}
+.plans-table thead th.sup{box-shadow:inset 0 6px 0 var(--accent)}
+.plans-table .sub{display:block;font-size:15px;margin-top:4px;color:var(--on-plate-soft)}
 .price{font-weight:800}
 @media (max-width:639px){
-  .plans-table,.plans-table tbody,.plans-table tr,.plans-table th,.plans-table td{display:block;width:auto}
+  .plans-table,.plans-table tbody,.plans-table caption,.plans-table th,.plans-table td{display:block;width:auto}
   .plans-table thead{display:none}
-  .plans-table caption{display:block;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-  .plans-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
-  .plans-table tbody tr:last-child{border-bottom:0}
-  .plans-table tbody th{grid-column:1 / -1;width:auto;border-bottom:0;padding-bottom:4px}
-  .plans-table th,.plans-table td{padding:12px 16px;border-bottom:0}
-  .plans-table td::before{content:attr(data-label);display:block;font-family:var(--sc);font-weight:700;letter-spacing:.04em;font-size:14px;color:var(--ink-soft)}
-  .plans-table td.sup{background:none}
+  .plans-table tbody{display:grid;gap:18px}
+  .plans-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .plans-table tbody th{grid-column:1 / -1;width:auto;background:none;color:var(--ink);padding:0 0 8px}
+  .plans-table td{padding:12px 16px 14px}
+  .plans-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:14px;color:var(--ink-soft)}
+  .plans-table td.sup::before{color:var(--on-plate-soft)}
 }
 .plans-foot{margin-top:20px;max-width:62ch}
 
-/* FAQ */
-.faq{max-width:780px}
-.faq details{border-bottom:1px solid var(--ink)}
-.faq details:first-of-type{border-top:1px solid var(--ink)}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:10px 4px;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.25}
+/* Questions */
+.faq{max-width:860px;display:grid;gap:var(--seam)}
+.faq details{background:var(--slab)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:12px 20px;font-weight:800;font-size:19px;line-height:1.25}
+.faq summary:hover{background:var(--key)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary svg{flex:none;transition:transform .2s ease}
+.faq summary svg{flex:none;width:24px;height:24px;transition:transform .2s ease}
+.faq details[open] summary{box-shadow:inset 5px 0 0 var(--accent)}
 .faq details[open] summary svg{transform:rotate(180deg)}
-.faq .answer{padding:0 4px 18px;max-width:64ch}
+.faq .answer{padding:4px 20px 22px;max-width:68ch;color:var(--ink-soft)}
 .faq .answer p:last-child{margin-bottom:0}
 
 /* Footer */
-.site-footer{padding:0 0 40px;background:var(--ground)}
-.foot{display:grid;gap:20px;padding-top:32px}
-@media (min-width:760px){.foot{grid-template-columns:minmax(0,1fr) auto;align-items:start}}
+.site-footer{padding:24px 0 48px}
+.foot{display:grid;gap:20px}
+@media (min-width:960px){.foot{grid-template-columns:minmax(0,1fr) auto;align-items:start}}
 .foot p{margin:4px 0;color:var(--ink-soft);font-size:16px}
-.foot-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 4px}
-.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700;font-size:16px}
+.foot-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.foot-nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;font-weight:700;font-size:16px;text-decoration:none;color:var(--ink-soft)}
+.foot-nav a:hover{color:var(--ink)}
+@media (max-width:959px){.foot-nav ul{margin-left:-12px}}
 .email{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 
 @media (prefers-reduced-motion: reduce){
@@ -229,7 +228,7 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Mom's Kitchen, back to top">
-      <svg aria-hidden="true" width="28" height="30" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5a4 4 0 0 1 8 0"/><path d="M9 9h12"/><path d="M10 9 8 24h14L20 9"/><path d="M7 28h16"/><path d="M9 24v4M21 24v4"/><path d="M15 21c-2.2 0-3-1.6-3-3 0-2 2-3 3-5.5 1 2.5 3 3.5 3 5.5 0 1.4-.8 3-3 3z" fill="#E0A93A" stroke="#8F3A10" stroke-width="1.5"/></svg>
+      <svg aria-hidden="true" width="28" height="30" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M11 5a4 4 0 0 1 8 0"/><path d="M9 9h12"/><path d="M10 9 8 24h14L20 9"/><path d="M7 28h16"/><path d="M9 24v4M21 24v4"/><path d="M15 21c-2.2 0-3-1.6-3-3 0-2 2-3 3-5.5 1 2.5 3 3.5 3 5.5 0 1.4-.8 3-3 3z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/></svg>
       <span>Mom's Kitchen</span>
     </a>
     <nav class="site-nav" aria-label="Sections">
@@ -242,17 +241,20 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
     </nav>
     <a class="btn btn-primary" href="#demo">Try the demo</a>
   </div>
-  <div class="double-rule" aria-hidden="true"><div></div></div>
 </header>
 
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
+    <svg class="scene" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="#F2F4F5"><path d="M620 0h330L560 900H230z" opacity=".022"/><path d="M1440 120 1010 560l430 340zM0 900l330-420 380 420z" opacity=".03"/><path d="M1010 560 700 900h740V900z" opacity=".045"/></g>
+      <g fill="none" stroke="#F2F4F5" opacity=".07"><polygon points="665,640 679,667 682,697 670,725 646,749 610,767 569,777 526,779 486,776 451,770 420,763 392,757 365,754 336,750 304,746 272,739 240,727 212,710 191,690 179,665 175,640 179,615 189,590 205,567 226,546 250,527 279,510 311,497 346,489 384,487 420,490 454,499 483,511 507,526 528,541 548,555 569,568 592,582 617,597 643,616"/><polygon points="725,640 741,674 742,710 726,744 693,772 649,793 598,804 547,806 499,803 457,797 420,790 385,785 351,782 315,778 276,772 237,762 200,747 168,726 145,700 131,671 126,640 130,609 141,580 158,551 181,524 210,500 244,479 285,463 329,453 375,452 420,457 460,470 495,486 524,504 549,521 574,538 600,553 631,568 664,587 697,611"/><polygon points="786,640 803,680 802,723 780,762 740,795 686,818 627,830 568,833 513,830 464,825 420,819 379,815 337,811 293,807 247,799 202,786 160,766 125,740 100,709 85,675 79,640 82,604 93,569 110,535 135,502 168,472 209,446 258,427 312,417 367,417 420,426 467,442 507,462 540,483 569,503 599,520 633,537 672,555 713,576 754,605"/><polygon points="848,640 866,687 861,735 832,780 784,816 722,841 654,855 588,859 526,857 471,853 420,849 371,845 322,842 270,836 218,826 167,809 122,784 85,754 57,719 41,680 33,640 34,599 43,558 60,518 87,479 124,443 172,413 230,392 294,382 359,383 420,396 473,416 518,440 555,463 589,484 626,503 667,520 714,540 765,565 812,599"/><polygon points="911,640 927,694 918,748 883,797 826,837 756,864 681,879 607,885 540,885 478,883 420,880 364,878 306,874 247,866 189,852 134,831 85,802 46,767 17,727 -2,685 -12,640 -14,594 -8,547 8,500 37,454 79,413 135,379 203,356 277,346 351,351 420,367 479,391 528,418 570,444 610,466 653,485 703,503 759,525 818,554 872,592"/><polygon points="973,640 988,700 973,760 931,813 866,856 789,886 707,904 628,912 554,914 485,914 420,914 355,912 290,907 224,896 160,878 101,852 51,819 10,779 -21,736 -43,689 -57,640 -64,589 -61,536 -46,482 -16,429 32,382 97,344 176,320 260,312 344,320 420,341 485,368 538,398 585,425 630,447 681,466 741,485 807,509 874,542 932,586"/><polygon points="1035,640 1046,706 1026,771 976,829 905,875 821,907 733,928 648,939 569,945 493,948 420,949 347,947 274,940 201,926 133,904 71,873 19,834 -24,791 -58,743 -84,693 -104,640 -116,583 -117,524 -103,462 -70,403 -15,350 60,310 149,285 244,280 337,291 420,316 490,347 548,378 600,405 652,427 712,445 781,465 856,492 931,529 994,579"/></g>
+    </svg>
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1 id="hero-title">I'll decide what you eat.</h1>
         <p class="lead">Tell me lunch or dinner and I'll pick one meal for you. Then cook it with my recipe, or eat out somewhere close by. I start from what's already in your fridge.</p>
-        <p class="note">Sit down. I've got dinner figured out.</p>
+        <p class="note"><span class="who">Mom<span class="sr"> says:</span></span> Sit down. I've got dinner figured out.</p>
         <div class="hero-actions">
           <a class="btn btn-secondary" href="#how">See how it works</a>
           <p class="soft">For iPhone, Android and the web.</p>
@@ -320,28 +322,29 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
     <div class="wrap">
       <h2 id="fridge-title">Cook with what you have</h2>
       <div class="two-col">
-        <figure>
+        <figure class="plan">
           <svg class="drawing" viewBox="0 0 560 400" role="img" aria-labelledby="bowl-title">
-            <title id="bowl-title">Ink drawing of a bowl of lime chicken and rice soup, labelled: chicken, spinach, green onions, lime and rice.</title>
-            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <title id="bowl-title">Drawing of a bowl of lime chicken and rice soup, labelled: chicken, spinach, green onions, lime and rice.</title>
+            <g fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round">
               <!-- steam -->
-              <path d="M236 150c-8-10 8-18 0-28s8-18 0-28" stroke-width="2"/>
-              <path d="M280 144c-8-10 8-18 0-28s8-18 0-28" stroke-width="2"/>
+              <path d="M236 150c-8-10 8-18 0-28s8-18 0-28" stroke-width="2.5" stroke="var(--key)"/>
+              <path d="M280 144c-8-10 8-18 0-28s8-18 0-28" stroke-width="2.5" stroke="var(--key)"/>
               <!-- bowl -->
-              <path d="M110 200c6 92 80 140 170 140s164-48 170-140" fill="var(--fill-page)"/>
-              <ellipse cx="280" cy="200" rx="170" ry="34" fill="var(--fill-page)"/>
-              <ellipse cx="280" cy="203" rx="154" ry="26" fill="var(--fill-wash)" stroke-width="1.75"/>
-              <path d="M240 340l-6 18h92l-6-18" fill="var(--fill-page)"/>
-              <path d="M150 260c30 34 80 50 130 50" stroke-width="1.5"/>
+              <ellipse cx="280" cy="360" rx="190" ry="16" fill="var(--trough)" stroke="none"/>
+              <path d="M240 334l-6 24h92l-6-24" fill="var(--plate-shade)"/>
+              <path d="M110 200c6 92 80 140 170 140s164-48 170-140" fill="var(--plate)"/>
+              <path d="M448 208c-10 86-82 131-166 131 70-22 116-66 124-131z" fill="var(--plate-shade)" stroke="none"/>
+              <ellipse cx="280" cy="200" rx="170" ry="34" fill="var(--plate)"/>
+              <ellipse cx="280" cy="203" rx="154" ry="26" fill="var(--broth)" stroke-width="1.75"/>
               <!-- chicken -->
-              <path d="M206 190c6-8 22-8 28-2 5 6 1 16-8 18-10 2-24-6-20-16z" fill="var(--fill-page)" stroke-width="2"/>
-              <path d="M286 204c4-9 22-10 28-3 5 7-2 15-12 16-9 1-19-5-16-13z" fill="var(--fill-page)" stroke-width="2"/>
-              <path d="M240 210c5-7 18-6 21 0 3 7-4 12-11 12-7 0-13-5-10-12z" fill="var(--fill-page)" stroke-width="2"/>
+              <path d="M206 190c6-8 22-8 28-2 5 6 1 16-8 18-10 2-24-6-20-16z" fill="#FFE3C2" stroke-width="2"/>
+              <path d="M286 204c4-9 22-10 28-3 5 7-2 15-12 16-9 1-19-5-16-13z" fill="#FFE3C2" stroke-width="2"/>
+              <path d="M240 210c5-7 18-6 21 0 3 7-4 12-11 12-7 0-13-5-10-12z" fill="#FFE3C2" stroke-width="2"/>
               <!-- spinach -->
-              <path d="M170 212c10-14 30-16 40-8-8 12-28 16-40 8zM172 212l36-7" stroke-width="2"/>
-              <path d="M330 190c8-12 26-14 34-6-6 10-24 14-34 6zM332 190l30-5" stroke-width="2"/>
+              <path d="M170 212c10-14 30-16 40-8-8 12-28 16-40 8zM172 212l36-7" fill="var(--leaf)" stroke-width="2"/>
+              <path d="M330 190c8-12 26-14 34-6-6 10-24 14-34 6zM332 190l30-5" fill="var(--leaf)" stroke-width="2"/>
               <!-- rice -->
-              <g stroke-width="1.75">
+              <g stroke-width="1.75" fill="#fff">
                 <ellipse cx="266" cy="192" rx="5" ry="2.5" transform="rotate(-20 266 192)"/>
                 <ellipse cx="282" cy="188" rx="5" ry="2.5" transform="rotate(15 282 188)"/>
                 <ellipse cx="318" cy="214" rx="5" ry="2.5" transform="rotate(-10 318 214)"/>
@@ -350,23 +353,23 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
                 <ellipse cx="300" cy="190" rx="5" ry="2.5" transform="rotate(-35 300 190)"/>
               </g>
               <!-- green onions -->
-              <g stroke-width="1.75">
+              <g stroke-width="1.75" fill="#B9E27A">
                 <circle cx="256" cy="186" r="5.5"/><circle cx="256" cy="186" r="2"/>
                 <circle cx="342" cy="203" r="5.5"/><circle cx="342" cy="203" r="2"/>
                 <circle cx="198" cy="196" r="5.5"/><circle cx="198" cy="196" r="2"/>
               </g>
               <!-- lime wedge on the rim -->
-              <path d="M376 186a30 30 0 0 1 56 0z" fill="#E0A93A" stroke-width="2"/>
+              <path d="M376 186a30 30 0 0 1 56 0z" fill="#B9E27A" stroke-width="2"/>
               <path d="M404 186v-24M404 186l-17-17M404 186l17-17" stroke-width="1.5"/>
               <!-- leader lines -->
-              <g stroke-width="1.25">
+              <g stroke-width="1.75" stroke="currentColor">
                 <path d="M214 190 120 134"/>
                 <path d="M182 214 122 290"/>
                 <path d="M342 196 370 74"/>
                 <path d="M424 172 452 148"/>
                 <path d="M320 214 444 288"/>
               </g>
-              <g fill="currentColor" stroke="none">
+              <g fill="currentColor" stroke-width="1.5">
                 <circle cx="214" cy="190" r="3"/><circle cx="182" cy="214" r="3"/><circle cx="342" cy="196" r="3"/><circle cx="424" cy="172" r="3"/><circle cx="320" cy="214" r="3"/>
               </g>
             </g>
@@ -382,7 +385,7 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
         <div>
           <p class="intro">Tell me what's in your fridge. I sort the meals by how few things you'd have to buy, so the ones you can make tonight come first. If nothing fits, I'll invent something from only what you have.</p>
           <p class="fridge-has"><strong>In the fridge:</strong> eggs, rice, spinach, chicken, green onions, lime.</p>
-          <div class="card">
+          <div>
             <h3 class="make-head">You could make</h3>
             <ul class="make-list">
               <li>
@@ -416,45 +419,45 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
             <li>You send one link. Guests open it and claim a dish, with no account and no app.</li>
             <li>I point out what's still missing and any dish that clashes with someone's allergy.</li>
           </ul>
-          <p class="note">No vegetarian main yet, and Sam's cookies have nuts. I'd ask for a nut-free dessert.</p>
+          <p class="note"><span class="who">Mom<span class="sr"> says:</span></span> No vegetarian main yet, and Sam's cookies have nuts. I'd ask for a nut-free dessert.</p>
         </div>
-        <figure>
+        <figure class="plan">
           <svg class="drawing" viewBox="0 0 560 370" role="img" aria-labelledby="table-title">
-            <title id="table-title">Ink plan of a potluck table for eight seen from above: baked ziti from Maya, garlic bread from Jordan, cookies with nuts from Sam, and one main still open.</title>
-            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <title id="table-title">Plan of a potluck table for eight seen from above: baked ziti from Maya, garlic bread from Jordan, cookies with nuts from Sam, and one main still open.</title>
+            <g fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round">
               <!-- chairs -->
-              <g stroke-width="2" fill="var(--fill-page)">
-                <rect x="160" y="86" width="56" height="16" rx="4"/>
-                <rect x="252" y="86" width="56" height="16" rx="4"/>
-                <rect x="344" y="86" width="56" height="16" rx="4"/>
-                <rect x="160" y="258" width="56" height="16" rx="4"/>
-                <rect x="252" y="258" width="56" height="16" rx="4"/>
-                <rect x="344" y="258" width="56" height="16" rx="4"/>
-                <rect x="88" y="152" width="16" height="56" rx="4"/>
-                <rect x="456" y="152" width="16" height="56" rx="4"/>
+              <g stroke="none" fill="var(--key)">
+                <rect x="160" y="86" width="56" height="16" />
+                <rect x="252" y="86" width="56" height="16" />
+                <rect x="344" y="86" width="56" height="16" />
+                <rect x="160" y="258" width="56" height="16" />
+                <rect x="252" y="258" width="56" height="16" />
+                <rect x="344" y="258" width="56" height="16" />
+                <rect x="88" y="152" width="16" height="56" />
+                <rect x="456" y="152" width="16" height="56" />
               </g>
               <!-- table -->
-              <rect x="116" y="110" width="328" height="140" rx="10" fill="var(--fill-page)"/>
-              <rect x="124" y="118" width="312" height="124" rx="6" stroke-width="1"/>
+              <rect x="116" y="110" width="328" height="140" fill="var(--plate)" stroke="none"/>
+              <path d="M330 110h114v140H290z" fill="var(--plate-shade)" stroke="none"/>
               <!-- baked ziti -->
-              <rect x="152" y="134" width="70" height="42" rx="6" fill="var(--fill-wash)" stroke-width="2"/>
+              <rect x="152" y="134" width="70" height="42" rx="6" fill="var(--accent)" stroke-width="2"/>
               <path d="M164 146l8 6M180 144l6 8M196 146l8 6M168 162l8 6M186 160l6 8M202 162l8 6" stroke-width="1.5"/>
               <!-- open main -->
-              <circle cx="330" cy="156" r="24" stroke-width="2" stroke-dasharray="5 6"/>
+              <circle cx="330" cy="156" r="24" stroke="var(--accent-deep)" stroke-width="3" stroke-dasharray="6 6"/>
               <!-- garlic bread -->
-              <ellipse cx="252" cy="212" rx="36" ry="14" fill="#E0A93A" stroke-width="2"/>
+              <ellipse cx="252" cy="212" rx="36" ry="14" fill="var(--yolk)" stroke-width="2"/>
               <path d="M232 204l-6 16M246 200l-6 22M260 200l-6 22M274 204l-6 16" stroke-width="1.5"/>
               <!-- cookies -->
-              <circle cx="388" cy="208" r="26" fill="var(--fill-page)" stroke-width="2"/>
-              <g fill="#E0A93A" stroke-width="1.5"><circle cx="378" cy="202" r="8"/><circle cx="397" cy="200" r="8"/><circle cx="388" cy="217" r="8"/></g>
+              <circle cx="388" cy="208" r="26" fill="#fff" stroke-width="2"/>
+              <g fill="#C98A4B" stroke-width="1.5"><circle cx="378" cy="202" r="8"/><circle cx="397" cy="200" r="8"/><circle cx="388" cy="217" r="8"/></g>
               <!-- leader lines -->
-              <g stroke-width="1.25">
+              <g stroke-width="1.75" stroke="currentColor">
                 <path d="M176 134 120 50"/>
                 <path d="M340 132 400 50"/>
                 <path d="M244 226 150 318"/>
                 <path d="M402 230 450 318"/>
               </g>
-              <g fill="currentColor" stroke="none">
+              <g fill="currentColor" stroke-width="1.5">
                 <circle cx="176" cy="134" r="3"/><circle cx="340" cy="132" r="3"/><circle cx="244" cy="226" r="3"/><circle cx="402" cy="230" r="3"/>
               </g>
             </g>
@@ -545,11 +548,10 @@ figcaption{font-family:var(--sc);font-weight:700;letter-spacing:0.04em;font-size
 </main>
 
 <footer class="site-footer">
-  <div class="double-rule" aria-hidden="true"><div></div></div>
   <div class="wrap foot">
     <div>
       <a class="brand" href="#top" aria-label="Mom's Kitchen, back to top">
-        <svg aria-hidden="true" width="28" height="30" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5a4 4 0 0 1 8 0"/><path d="M9 9h12"/><path d="M10 9 8 24h14L20 9"/><path d="M7 28h16"/><path d="M9 24v4M21 24v4"/><path d="M15 21c-2.2 0-3-1.6-3-3 0-2 2-3 3-5.5 1 2.5 3 3.5 3 5.5 0 1.4-.8 3-3 3z" fill="#E0A93A" stroke="#8F3A10" stroke-width="1.5"/></svg>
+        <svg aria-hidden="true" width="28" height="30" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M11 5a4 4 0 0 1 8 0"/><path d="M9 9h12"/><path d="M10 9 8 24h14L20 9"/><path d="M7 28h16"/><path d="M9 24v4M21 24v4"/><path d="M15 21c-2.2 0-3-1.6-3-3 0-2 2-3 3-5.5 1 2.5 3 3.5 3 5.5 0 1.4-.8 3-3 3z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/></svg>
         <span>Mom's Kitchen</span>
       </a>
       <p>Say hello, or tell me what's wrong: <span class="email">[YOUR EMAIL]</span></p>

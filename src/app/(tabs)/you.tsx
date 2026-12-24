@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { BUDGETS, DIETS, FREE_DAILY_PICKS, PRICE_LABEL, capitalize, numberWord, priceMarks, type Autopilot } from '@/data';
 import { usePrefs, useUsage } from '@/state';
-import { Body, Card, Chip, Divider, Field, H1, H2, Label, Note, PrimaryButton, RowTitle, Screen, SecondaryButton, Segmented, Slider, Small, Switch, TextLink } from '@/ui';
+import { Body, Card, Chip, Divider, Field, H1, H2, Label, Note, RowTitle, Screen, SecondaryButton, Segmented, Slider, Small, Switch, TextLink } from '@/ui';
 
 const MIN_MINUTES = 15;
 const MAX_MINUTES = 90;
@@ -31,7 +31,6 @@ function TimeField({ label, value, onCommit }: { label: string; value: string; o
         if (time) onCommit(time);
       }}
       onBlur={() => setDraft(null)}
-      onDark
       strong
       height={48}
       placeholder="HH:MM"
@@ -146,14 +145,14 @@ export default function YouScreen() {
         />
       </View>
 
-      <Card variant="ink" gap={12}>
+      <Card padding={20} gap={12}>
         <View style={styles.switchRow}>
-          <H2 onDark boxStyle={styles.grow}>
+          <H2 boxStyle={styles.grow}>
             Autopilot
           </H2>
           <Switch value={autopilot.on} onValueChange={(on) => setAutopilot({ on })} accessibilityLabel="Autopilot" />
         </View>
-        <Small tone="onDarkSoft">Tell me when you usually eat and I&apos;ll remember. I can&apos;t send reminders yet, so for now you still have to ask.</Small>
+        <Small>Tell me when you usually eat and I&apos;ll remember. I can&apos;t send reminders yet, so for now you still have to ask.</Small>
         <View style={styles.times}>
           <TimeField label="Lunch at" value={autopilot.lunchAt} onCommit={setTime('lunchAt')} />
           <TimeField label="Dinner at" value={autopilot.dinnerAt} onCommit={setTime('dinnerAt')} />
@@ -177,7 +176,7 @@ export default function YouScreen() {
         {isSupporter ? (
           <SecondaryButton label="Go back to the free plan" onPress={() => void backToFree()} loading={planBusy} style={styles.planButton} />
         ) : (
-          <PrimaryButton
+          <SecondaryButton
             label="Chip in"
             onPress={() => router.push({ pathname: '/supporter', params: { from: 'you' } })}
             accessibilityHint="Shows what the supporter plan gives you"
@@ -189,7 +188,7 @@ export default function YouScreen() {
             <Small>{planNote}</Small>
           </View>
         ) : null}
-        {planError ? <Small tone="ember">{planError}</Small> : null}
+        {planError ? <Small tone="warn">{planError}</Small> : null}
       </Card>
 
       <TextLink label="About and privacy" size={14} align="center" onPress={() => router.push('/about')} />
@@ -199,7 +198,7 @@ export default function YouScreen() {
 
 const styles = StyleSheet.create({
   group: { gap: 8 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   grow: { flex: 1, minWidth: 0 },
