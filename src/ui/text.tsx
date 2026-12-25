@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   onPlate: { color: colors.onPlate },
   speaker: { alignSelf: 'flex-start', height: 28, paddingLeft: 16, paddingRight: 24, justifyContent: 'center', zIndex: 1, marginBottom: -8 },
   // Runs off the left edge and leans on the right, so only one side looks cut.
-  speakerPlate: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 6, backgroundColor: colors.plate, transform: [{ skewX: '-14deg' }], borderLeftWidth: 5, borderLeftColor: colors.accent, marginLeft: 4 },
+  speakerPlate: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 6, backgroundColor: colors.plate, transform: [{ skewX: '-14deg' }], marginLeft: 4 },
   speakerName: { ...type.figure, fontSize: 19, lineHeight: 22, color: colors.onPlate },
   note: { backgroundColor: colors.trough, paddingTop: 20, paddingBottom: 16, paddingHorizontal: 16 },
 });

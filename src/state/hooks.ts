@@ -87,10 +87,10 @@ export function useFridge(): FridgeApi {
   return {
     items: state.fridge,
     add: (text) => {
-      const item = text.trim().toLowerCase();
-      if (!item || state.fridge.includes(item)) return false;
-      dispatch({ type: 'fridge/add', item });
-      return true;
+      // "rice, eggs, spinach" is three things, the way people type a list.
+      const items = [...new Set(text.split(/[,;\n]+/).map((x) => x.trim().toLowerCase()))].filter((x) => x && !state.fridge.includes(x));
+      items.forEach((item) => dispatch({ type: 'fridge/add', item }));
+      return items.length > 0;
     },
     remove: (item) => dispatch({ type: 'fridge/remove', item }),
     clear: () => dispatch({ type: 'fridge/set', items: [] }),

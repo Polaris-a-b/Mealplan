@@ -60,7 +60,7 @@ function IngredientRow({ ingredient, factor, last }: { ingredient: Ingredient; f
     <View accessible accessibilityLabel={`${qty} ${ingredient.name}, ${tag.toLowerCase()}`} style={[styles.ingredient, last ? styles.ingredientLast : null]}>
       <Text style={[type.small, styles.qty]}>{qty}</Text>
       <Text style={[type.small, styles.item]}>{ingredient.name}</Text>
-      <Tag label={tag} variant={ingredient.have ? 'have' : 'buy'} />
+      <Tag label={tag} variant="buy" quiet={ingredient.have} />
     </View>
   );
 }

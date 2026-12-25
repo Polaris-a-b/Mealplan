@@ -228,7 +228,7 @@ export default function PotluckTableScreen() {
                 ) : null}
               </View>
               <View style={styles.slotSide}>
-                <Tag label={claim ? 'Taken' : 'Open'} variant={claim ? 'have' : 'buy'} />
+                <Tag label={claim ? 'Taken' : 'Open'} variant="buy" quiet={claim != null || !potluck.slots.some((x) => x.claim)} />
                 {claim ? (
                   <TextLink
                     label={working === slot.id ? 'Clearing' : 'Clear'}

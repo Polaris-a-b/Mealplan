@@ -131,7 +131,7 @@ export default function FridgeScreen() {
                     <RowTitle>{idea.name}</RowTitle>
                     <Small>{`Uses ${idea.uses.length} of yours · ${idea.minutes} min`}</Small>
                   </View>
-                  <Tag label={buyLabel(idea)} variant={idea.missing.length === 0 ? 'have' : 'buy'} />
+                  <Tag label={buyLabel(idea)} variant="have" quiet={idea.missing.length > 0} />
                 </CardRow>
               ))}
             </Card>

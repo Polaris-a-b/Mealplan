@@ -38,7 +38,7 @@ function LogRow({ entry, today }: { entry: LogEntry; today: string }) {
         <RowTitle>{entry.dish}</RowTitle>
         {detail ? <Small>{detail}</Small> : null}
       </View>
-      <Tag label={tag} variant={entry.how === 'cooked' ? 'have' : 'buy'} style={styles.tag} />
+      <Tag label={tag} variant="have" quiet style={styles.tag} />
     </CardRow>
   );
 }

@@ -82,6 +82,9 @@ export default function DecideScreen() {
   const nextAt = prefs.autopilot.on ? nextAutopilotTime(prefs.autopilot) : null;
   const picksLabel = picksLeft == null ? 'No daily limit' : `${picksLeft} ${picksLeft === 1 ? 'pick' : 'picks'} left today`;
 
+  // Plain words while there are plenty; a block when it is the last one, or none.
+  const fewLeft = capped || (picksLeft != null && picksLeft <= 1);
+
   const header = (
     <View style={styles.header}>
       <Wordmark mark />
@@ -90,7 +93,7 @@ export default function DecideScreen() {
         accessibilityLabel={capped ? 'No picks left today' : picksLabel}
         accessibilityHint="Opens your plan on the You tab"
         onPress={() => router.push('/you')}
-        style={({ pressed }) => [styles.picks, pressed && styles.pressed]}>
+        style={({ pressed }) => [styles.picks, fewLeft && styles.picksFew, pressed && styles.pressed]}>
         <Text numberOfLines={1} style={[type.small, styles.picksText]}>
           {capped ? 'No picks left today' : picksLabel}
         </Text>
@@ -166,19 +169,21 @@ export default function DecideScreen() {
         </View>
       </View>
 
-      <Card style={styles.know} gap={6}>
-        <View style={styles.knowHead}>
-          <H2 boxStyle={styles.shrink}>What I know about you</H2>
-          <TextLink label="Edit" size={14} underline align="flex-end" accessibilityLabel="Edit what I know about you" onPress={() => router.push('/you')} style={styles.edit} />
-        </View>
-        <View style={styles.knowRows}>
-          <KnowRow label="Diet" value={dietLine} />
-          <KnowRow label="Budget" value={`${priceMarks(prefs.budget)} · ${prefs.minutes} min to cook`} />
-          <KnowRow label="Fridge" value={fridgeLine(fridge)} />
-          <KnowRow label="Not again" value={recent.length > 0 ? joinList(recent) : 'Nothing logged this week'} />
-          {near ? <KnowRow label="Near" value={near} /> : null}
-        </View>
-      </Card>
+      <Pressable accessibilityRole="link" accessibilityHint="Opens the You tab, where you can change it" onPress={() => router.push('/you')} style={({ pressed }) => pressed && styles.pressed}>
+        <Card style={styles.know} gap={6}>
+          <View style={styles.knowHead}>
+            <H2 boxStyle={styles.shrink}>What I know about you</H2>
+            <Text style={[type.control, styles.edit]}>Edit</Text>
+          </View>
+          <View style={styles.knowRows}>
+            <KnowRow label="Diet" value={dietLine} />
+            <KnowRow label="Budget" value={`${priceMarks(prefs.budget)} · ${prefs.minutes} min to cook`} />
+            <KnowRow label="Fridge" value={fridgeLine(fridge)} />
+            <KnowRow label="Not again" value={recent.length > 0 ? joinList(recent) : 'Nothing logged this week'} />
+            {near ? <KnowRow label="Near" value={near} /> : null}
+          </View>
+        </Card>
+      </Pressable>
 
       {todaysPick && !busy ? (
         <TextLink
@@ -215,10 +220,9 @@ const styles = StyleSheet.create({
   picks: {
     flexShrink: 0,
     height: layout.touch,
-    paddingHorizontal: spacing.md,
     justifyContent: 'center',
-    backgroundColor: colors.slab,
   },
+  picksFew: { paddingHorizontal: spacing.md, backgroundColor: colors.slab },
   pressed: { opacity: 0.92, transform: [{ translateY: 1 }] },
   picksText: { fontFamily: bodyFamily('bold'), color: colors.ink },
   title: { gap: 6 },
@@ -231,7 +235,7 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1, minWidth: 0 },
   know: { paddingTop: 10 },
   knowHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
-  edit: { minWidth: layout.touch, alignItems: 'flex-end' },
+  edit: { fontSize: 14, textDecorationLine: 'underline', textDecorationColor: colors.accent },
   knowRows: { gap: 6 },
   knowRow: { flexDirection: 'row' },
   knowLabel: { width: 84 },
