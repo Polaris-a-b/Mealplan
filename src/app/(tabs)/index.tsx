@@ -123,7 +123,7 @@ export default function DecideScreen() {
           <NavRow title="Plan a potluck" sub="Set the table and share one link." onPress={() => router.push({ pathname: '/potluck/new', params: { from: 'decide' } })} />
         </Card>
 
-        <Body tone="soft">{`The supporter plan has no daily limit. It is ${PRICE_LABEL} a month. This is a hobby project, and the money only covers its costs.`}</Body>
+        <Body tone="soft">{`The supporter plan has no daily limit. ${PRICE_LABEL ? `It is ${PRICE_LABEL} a month. ` : ''}This is a hobby project, and the money only covers its costs.`}</Body>
         <PrimaryButton label="See the supporter plan" onPress={() => router.push({ pathname: '/supporter', params: { from: 'capped' } })} />
       </Screen>
     );

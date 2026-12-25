@@ -68,13 +68,17 @@ export default function AboutScreen() {
         )}
       </View>
 
-      <H2>Say hello</H2>
-      <Body tone="soft">
-        {'Found something wrong, or have an idea? Write to '}
-        <Text selectable style={[type.body, styles.email]}>
-          {CONTACT_EMAIL}
-        </Text>
-      </Body>
+      {CONTACT_EMAIL ? (
+        <>
+          <H2>Say hello</H2>
+          <Body tone="soft">
+            {'Found something wrong, or have an idea? Write to '}
+            <Text selectable style={[type.body, styles.email]}>
+              {CONTACT_EMAIL}
+            </Text>
+          </Body>
+        </>
+      ) : null}
 
       <TextLink label="See the welcome screens again" size={14} onPress={() => router.push('/welcome')} />
       <Small>Version 1.0 demo</Small>

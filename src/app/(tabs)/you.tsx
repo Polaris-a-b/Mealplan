@@ -168,7 +168,7 @@ export default function YouScreen() {
             : `${capitalize(numberWord(FREE_DAILY_PICKS))} picks a day, every recipe, and restaurant searches that open in your maps app.`}
         </Body>
         <Divider />
-        <RowTitle style={styles.price}>{`Supporter, ${PRICE_LABEL} a month`}</RowTitle>
+        <RowTitle style={styles.price}>{PRICE_LABEL ? `Supporter, ${PRICE_LABEL} a month` : 'Supporter'}</RowTitle>
         <Body tone="soft">
           {isSupporter
             ? 'It pays for the restaurant listings and nothing more.'

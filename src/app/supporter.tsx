@@ -103,9 +103,11 @@ export default function SupporterScreen() {
           <Compare free="Open in maps" supporter="Ranked list in the app" />
           <Small>Filters for budget, distance and open now.</Small>
         </View>
-        <View style={styles.section}>
-          <Text style={[type.rowTitle, styles.price]}>{`${PRICE_LABEL} a month. Stop any time.`}</Text>
-        </View>
+        {PRICE_LABEL ? (
+          <View style={styles.section}>
+            <Text style={[type.rowTitle, styles.price]}>{`${PRICE_LABEL} a month. Stop any time.`}</Text>
+          </View>
+        ) : null}
       </Card>
 
       <Note>Only chip in if I&apos;ve earned it. Free stays free.</Note>
