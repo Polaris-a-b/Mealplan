@@ -57,8 +57,8 @@ export default function SetupScreen() {
       />
 
       <View style={styles.group}>
-        <Label>Anything you don&apos;t eat</Label>
-        <View role="group" aria-label="Anything you don't eat" style={styles.chips}>
+        <Label>Diet</Label>
+        <View role="group" aria-label="Diet" style={styles.chips}>
           {DIETS.map((diet) => (
             <Chip key={diet} label={diet} selected={diets.includes(diet)} onPress={() => toggleDiet(diet)} />
           ))}
