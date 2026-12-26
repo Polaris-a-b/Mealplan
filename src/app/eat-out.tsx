@@ -66,10 +66,10 @@ export default function EatOutScreen() {
   const [radius, setRadius] = useState<RadiusKm>(5);
   const [openNow, setOpenNow] = useState(true);
 
-  // Where to look. A typed area only lives on this screen: it has no coordinates to save.
+  // Where to look. This is the only screen that asks: cooking at home never needs it.
   const [editingPlace, setEditingPlace] = useState(false);
-  // A saved area is where to look, unless a shared location is there to rank around.
-  const [typedArea, setTypedArea] = useState(() => (prefs.place ? '' : prefs.area.trim()));
+  // The area typed last time is where to look, unless a supporter shared a location to rank around.
+  const [typedArea, setTypedArea] = useState(() => (isSupporter && prefs.place ? '' : prefs.area.trim()));
   const [areaDraft, setAreaDraft] = useState(typedArea);
   const [locating, setLocating] = useState(false);
   const [placeError, setPlaceError] = useState<string | null>(null);
@@ -158,6 +158,7 @@ export default function EatOutScreen() {
 
   const clearArea = () => {
     setTypedArea('');
+    setPrefs({ area: '' });
     setAreaDraft('');
     setPlaceError(null);
     setEditingPlace(false);

@@ -2,11 +2,11 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { DIETS, locateMessage, locateOnce, type Diet, type Place } from '@/data';
+import { DIETS, type Diet } from '@/data';
 import { goHome } from '@/nav/go';
 import { useOnboarding, usePrefs } from '@/state';
 import { spacing } from '@/theme';
-import { AllergyNote, BackLink, Body, Chip, Field, H1, Label, Note, PrimaryButton, Screen, SecondaryButton, Segmented, Small, TextLink } from '@/ui';
+import { AllergyNote, BackLink, Chip, Field, H1, Label, Note, PrimaryButton, Screen, Segmented, Small, TextLink } from '@/ui';
 
 const TIMES = [20, 40, 60] as const;
 type Minutes = (typeof TIMES)[number];
@@ -24,24 +24,11 @@ export default function SetupScreen() {
   const [diets, setDiets] = useState<Diet[]>(prefs.diets);
   const [avoid, setAvoid] = useState(prefs.avoid);
   const [minutes, setMinutes] = useState<Minutes>(() => nearestTime(prefs.minutes));
-  const [place, setPlace] = useState<Place | null>(prefs.place);
-  const [area, setArea] = useState(prefs.area);
-  const [locating, setLocating] = useState(false);
-  const [placeNote, setPlaceNote] = useState<string | null>(null);
 
   const toggleDiet = (diet: Diet) => setDiets((on) => (on.includes(diet) ? on.filter((d) => d !== diet) : [...on, diet]));
 
-  const locateMe = async () => {
-    setLocating(true);
-    setPlaceNote(null);
-    const found = await locateOnce();
-    setLocating(false);
-    if (found.ok) setPlace({ lat: found.lat, lng: found.lng, label: 'your location' });
-    else setPlaceNote(locateMessage(found.reason));
-  };
-
   const done = () => {
-    setPrefs({ name: name.trim(), diets, avoid: avoid.trim(), minutes, place, area: area.trim() });
+    setPrefs({ name: name.trim(), diets, avoid: avoid.trim(), minutes });
     setOnboarded(true);
     goHome();
   };
@@ -86,41 +73,6 @@ export default function SetupScreen() {
         <Segmented options={TIME_OPTIONS} value={minutes} onChange={setMinutes} accessibilityLabel="How much time on a weeknight" />
       </View>
 
-      <View style={styles.group}>
-        <Label>Where do you eat</Label>
-        {place ? (
-          <View style={styles.located}>
-            <Body weight="bold" style={styles.flex} accessibilityLiveRegion="polite">
-              Got it. I only use it to find places near you.
-            </Body>
-            <TextLink label="Undo" size={14} accessibilityLabel="Undo, forget my location" onPress={() => setPlace(null)} />
-          </View>
-        ) : (
-          <SecondaryButton
-            label="Use my location"
-            icon="pin"
-            loading={locating}
-            disabled={locating}
-            onPress={() => void locateMe()}
-            accessibilityHint="Asks to see where you are, to find places near you"
-          />
-        )}
-        {placeNote && !place ? (
-          <Small accessibilityLiveRegion="polite" tone="ink">
-            {placeNote}
-          </Small>
-        ) : null}
-        <Field
-          label="Or type an area"
-          value={area}
-          onChangeText={setArea}
-          placeholder="e.g. Queen St W, Toronto"
-          autoCapitalize="words"
-          maxLength={80}
-          style={styles.area}
-        />
-      </View>
-
       <Small>You can change all of this later under You.</Small>
 
       <PrimaryButton label="That's me, let's eat" onPress={done} />
@@ -130,10 +82,7 @@ export default function SetupScreen() {
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, minWidth: 0 },
   allergy: { marginTop: -8 },
   group: { gap: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
-  located: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 52 },
-  area: { marginTop: spacing.xs },
 });

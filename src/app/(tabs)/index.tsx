@@ -137,7 +137,6 @@ export default function DecideScreen() {
   const dietLine = [prefs.diets.length > 0 ? prefs.diets.join(', ') : avoidList.length > 0 ? '' : 'Anything goes', avoidList.length > 0 ? `no ${avoidList.join(', ')}` : '']
     .filter(Boolean)
     .join(' · ');
-  const near = prefs.area.trim() || (prefs.place ? 'Your location' : '');
 
   return (
     <Screen
@@ -180,7 +179,6 @@ export default function DecideScreen() {
             <KnowRow label="Budget" value={`${priceMarks(prefs.budget)} · ${prefs.minutes} min to cook`} />
             <KnowRow label="Fridge" value={fridgeLine(fridge)} />
             <KnowRow label="Not again" value={recent.length > 0 ? joinList(recent) : 'Nothing logged this week'} />
-            {near ? <KnowRow label="Near" value={near} /> : null}
           </View>
         </Card>
       </Pressable>

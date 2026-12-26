@@ -106,24 +106,12 @@ export default function YouScreen() {
       />
       <AllergyNote style={styles.allergy} />
 
-      <View style={styles.group}>
-        <Field
-          label="Where you eat"
-          value={prefs.area}
-          onChangeText={(area) => setPrefs({ area })}
-          height={48}
-          placeholder="e.g. Queen St W, Toronto"
-          autoCapitalize="words"
-          maxLength={80}
-          accessibilityHint="The area I search when you eat out"
-        />
-        {prefs.place ? (
-          <View style={styles.between}>
-            <Small style={styles.grow}>I also have your location, for finding places near you.</Small>
-            <TextLink label="Forget it" size={14} accessibilityLabel="Forget my location" onPress={() => setPrefs({ place: null })} />
-          </View>
-        ) : null}
-      </View>
+      {prefs.place ? (
+        <View style={styles.between}>
+          <Small style={styles.grow}>I also have your location, for finding places near you.</Small>
+          <TextLink label="Forget it" size={14} accessibilityLabel="Forget my location" onPress={() => setPrefs({ place: null })} />
+        </View>
+      ) : null}
 
       <View style={styles.group}>
         <Label>Usual budget</Label>
